@@ -62,7 +62,7 @@ export const SERVICES: Service[] = [
         a: 'כן. כל חותם נוסף עולה 77 ₪ לפני מע"מ, ושכר ההגעה משולם פעם אחת.',
       },
     ],
-    articles: ['signatures/signature-authentication', 'home-visit/notary-home-visit-guide'],
+    articles: ['signatures/signature-authentication-guide', 'home-visit/notary-home-visit-guide'],
   },
   {
     slug: 'power-of-attorney',
@@ -107,7 +107,7 @@ export const SERVICES: Service[] = [
         a: 'ייפוי כוח רגיל אפשר לבטל. ייפוי כוח בלתי חוזר, שניתן כשלצד השני יש זכות בעניין, בדרך כלל אינו ניתן לביטול, ולכן חשוב לבדוק אותו לפני החתימה.',
       },
     ],
-    articles: ['signatures/signature-authentication', 'abroad/what-is-apostille'],
+    articles: ['signatures/signature-authentication-guide', 'abroad/what-is-apostille'],
   },
   {
     slug: 'lasting-power-of-attorney',
@@ -199,7 +199,7 @@ export const SERVICES: Service[] = [
         a: 'בצוואה בעדים שני עדים מאשרים את החתימה. בצוואה בפני נוטריון גורם רשמי וניטרלי מאשר את זהות המצווה ואת הצהרתו, ולכן קשה יותר לערער עליה.',
       },
     ],
-    articles: ['wills/notarial-will', 'home-visit/notary-in-hospital'],
+    articles: ['wills/notarial-will-guide', 'home-visit/notary-in-hospital'],
   },
   {
     slug: 'affidavit',
@@ -224,7 +224,7 @@ export const SERVICES: Service[] = [
         a: 'בארץ, תצהיר בפני עורך דין מספיק לרוב הצרכים. רשויות בחו"ל דורשות בדרך כלל תצהיר נוטריוני, לעתים עם אפוסטיל.',
       },
     ],
-    articles: ['abroad/what-is-apostille', 'signatures/signature-authentication'],
+    articles: ['abroad/what-is-apostille', 'signatures/signature-authentication-guide'],
   },
   {
     slug: 'certified-copy',
@@ -249,7 +249,7 @@ export const SERVICES: Service[] = [
         a: 'לא. הנוטריון חייב לראות את המקור ולהשוות אותו להעתק.',
       },
     ],
-    articles: ['abroad/notarial-translation', 'abroad/what-is-apostille'],
+    articles: ['abroad/notarial-translation-guide', 'abroad/what-is-apostille'],
   },
   {
     slug: 'notarial-translation',
@@ -277,7 +277,7 @@ export const SERVICES: Service[] = [
         a: 'תלוי במדינה ובגוף המבקש. ברוב המדינות החתומות על אמנת האג מבקשים אפוסטיל על התרגום הנוטריוני.',
       },
     ],
-    articles: ['abroad/notarial-translation', 'abroad/what-is-apostille'],
+    articles: ['abroad/notarial-translation-guide', 'abroad/what-is-apostille'],
   },
   {
     slug: 'apostille',
@@ -312,7 +312,7 @@ export const SERVICES: Service[] = [
         a: 'רק מדינות שחתומות על אמנת האג. למדינות אחרות נדרש אישור קונסולרי.',
       },
     ],
-    articles: ['abroad/what-is-apostille', 'abroad/notarial-translation'],
+    articles: ['abroad/what-is-apostille', 'abroad/notarial-translation-guide'],
   },
   {
     slug: 'life-certificate',
@@ -340,7 +340,7 @@ export const SERVICES: Service[] = [
         a: 'כן. ספרו לנו מתי הגוף בחו"ל דורש את האישור, ונזכיר לכם לפני המועד.',
       },
     ],
-    articles: ['abroad/life-certificate', 'home-visit/notary-home-visit-guide'],
+    articles: ['abroad/life-certificate-guide', 'home-visit/notary-home-visit-guide'],
   },
   {
     slug: 'prenuptial-agreement',
@@ -364,7 +364,7 @@ export const SERVICES: Service[] = [
         a: 'הנוטריון מאשר את ההסכם. את הנוסח מומלץ להכין עם עורך דין מראש.',
       },
     ],
-    articles: ['signatures/signature-authentication'],
+    articles: ['signatures/signature-authentication-guide'],
   },
   {
     slug: 'documents-abroad',
@@ -422,6 +422,6 @@ export const SERVICES: Service[] = [
         a: 'רק מדינות שחתומות על אמנת האג. למדינות אחרות נדרש אישור קונסולרי.',
       },
     ],
-    articles: ['abroad/what-is-apostille', 'abroad/notarial-translation', 'abroad/life-certificate'],
+    articles: ['abroad/what-is-apostille', 'abroad/notarial-translation-guide', 'abroad/life-certificate-guide'],
   },
 ];

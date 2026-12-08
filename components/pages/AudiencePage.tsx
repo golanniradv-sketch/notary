@@ -1,4 +1,5 @@
 import { audiencePath, getArticle, getService, servicePath, type Audience } from '@/lib/content';
+import { LinkBudget, linkify } from '@/lib/internalLinks';
 import { whatsappMessageFor } from '@/lib/siteConfig';
 import { breadcrumbSchema, JsonLd, webPageSchema } from '@/lib/schema';
 import { PageHero } from '@/components/PageHero';
@@ -19,6 +20,7 @@ export function AudiencePage({ audience }: { audience: Audience }) {
     { label: audience.name, href: path },
   ];
   const message = whatsappMessageFor(audience.name);
+  const links = new LinkBudget(path);
 
   return (
     <>
@@ -42,7 +44,7 @@ export function AudiencePage({ audience }: { audience: Audience }) {
         <div className={styles.intro}>
           <div className={styles.prose}>
             {audience.intro.map((p) => (
-              <p key={p} className="lead">{p}</p>
+              <p key={p} className="lead">{linkify(p, links)}</p>
             ))}
           </div>
           <aside className={styles.introCard}>
@@ -59,7 +61,7 @@ export function AudiencePage({ audience }: { audience: Audience }) {
           {audience.points.map((p) => (
             <div key={p.title} className={styles.point}>
               <h3>{p.title}</h3>
-              <p>{p.text}</p>
+              <p>{linkify(p.text, links)}</p>
             </div>
           ))}
         </div>

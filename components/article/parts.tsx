@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import type { Block, ContentSection, FaqGroup } from '@/lib/content';
 import type { Crumb } from '@/lib/schema';
+import { linkify, type LinkBudget } from '@/lib/internalLinks';
 import styles from './Article.module.css';
 
 export function Breadcrumbs({ crumbs }: { crumbs: Crumb[] }) {
@@ -39,7 +40,7 @@ export function AnswerCard({ text, label = 'התשובה בקצרה' }: { text: 
   );
 }
 
-export function Blocks({ blocks }: { blocks: Block[] }) {
+export function Blocks({ blocks, links }: { blocks: Block[]; links?: LinkBudget }) {
   return (
     <>
       {blocks.map((block, i) => {
@@ -47,7 +48,7 @@ export function Blocks({ blocks }: { blocks: Block[] }) {
           return (
             <p key={i}>
               {block.lead && <strong>{block.lead} </strong>}
-              {block.text}
+              {linkify(block.text, links)}
             </p>
           );
         }
@@ -55,7 +56,7 @@ export function Blocks({ blocks }: { blocks: Block[] }) {
         return (
           <List key={i} className={styles.bullets} data-ordered={block.type === 'ol' ? 'true' : undefined}>
             {block.items.map((item, j) => (
-              <li key={j}>{item}</li>
+              <li key={j}>{linkify(item, links)}</li>
             ))}
           </List>
         );
@@ -64,11 +65,11 @@ export function Blocks({ blocks }: { blocks: Block[] }) {
   );
 }
 
-export function ArticleSection({ section }: { section: ContentSection }) {
+export function ArticleSection({ section, links }: { section: ContentSection; links?: LinkBudget }) {
   return (
     <section>
       {section.heading && <h2 className={styles.sectionHeading}>{section.heading}</h2>}
-      <Blocks blocks={section.blocks} />
+      <Blocks blocks={section.blocks} links={links} />
     </section>
   );
 }
@@ -76,8 +77,8 @@ export function ArticleSection({ section }: { section: ContentSection }) {
 type FaqItem = FaqGroup['items'][number];
 
 export function FaqList({
-  items, title = 'שאלות נפוצות', id = 'faq-heading',
-}: { items: FaqItem[]; title?: string; id?: string }) {
+  items, title = 'שאלות נפוצות', id = 'faq-heading', links,
+}: { items: FaqItem[]; title?: string; id?: string; links?: LinkBudget }) {
   if (!items.length) return null;
   return (
     <section aria-labelledby={title ? id : undefined}>
@@ -91,7 +92,7 @@ export function FaqList({
           <details key={item.q} className={styles.faqItem}>
             <summary className={styles.faqQuestion}>{item.q}</summary>
             <div className={styles.faqAnswer}>
-              <p>{item.a}</p>
+              <p>{linkify(item.a, links)}</p>
               {item.link && (
                 <p>
                   <Link href={item.link.href} className={styles.faqLink}>{item.link.label} ←</Link>

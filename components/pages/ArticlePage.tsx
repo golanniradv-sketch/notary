@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { articlePath, getArticle, getService, getTopic, servicePath, type Article } from '@/lib/content';
+import { LinkBudget } from '@/lib/internalLinks';
 import { whatsappMessageFor } from '@/lib/siteConfig';
 import { articleSchema, breadcrumbSchema, JsonLd, webPageSchema } from '@/lib/schema';
 import { ArticleCard, CardGrid } from '@/components/Cards';
@@ -26,6 +27,7 @@ export function ArticlePage({ article }: { article: Article }) {
     { label: article.title, href: path },
   ];
   const message = whatsappMessageFor(article.title);
+  const links = new LinkBudget(path);
 
   return (
     <>
@@ -52,7 +54,7 @@ export function ArticlePage({ article }: { article: Article }) {
 
             <div className={s.body} style={{ marginBlockStart: 'var(--s-6)' }}>
               {article.sections.map((section, i) => (
-                <ArticleSection key={`${section.heading ?? ''}-${i}`} section={section} />
+                <ArticleSection key={`${section.heading ?? ''}-${i}`} section={section} links={links} />
               ))}
 
               <section className={s.cta}>

@@ -20,7 +20,7 @@ export const AUDIENCES: Audience[] = [
       { title: 'שיחה ביחידות', text: 'לפעמים הנוטריון יבקש לדבר עם המטופל לבד. זו ההגנה הטובה ביותר על המסמך.' },
     ],
     services: ['notarial-will', 'lasting-power-of-attorney', 'power-of-attorney', 'signature-authentication'],
-    articles: ['home-visit/notary-in-hospital', 'wills/notarial-will'],
+    articles: ['home-visit/notary-in-hospital', 'wills/notarial-will-guide'],
   },
   {
     slug: 'assisted-living',
@@ -62,7 +62,7 @@ export const AUDIENCES: Audience[] = [
       { title: 'המשפחה מוזמנת', text: 'בני משפחה יכולים להיות בבית, אבל ההחלטה והחתימה הן של החותם.' },
     ],
     services: ['signature-authentication', 'life-certificate', 'lasting-power-of-attorney', 'notarial-will'],
-    articles: ['home-visit/notary-home-visit-guide', 'abroad/life-certificate'],
+    articles: ['home-visit/notary-home-visit-guide', 'abroad/life-certificate-guide'],
   },
   {
     slug: 'business',
@@ -83,7 +83,7 @@ export const AUDIENCES: Audience[] = [
       { title: 'המשך טיפול', text: 'תרגום, אפוסטיל ושליחה, עד שהמסמך מוכן להגשה.' },
     ],
     services: ['signature-authentication', 'power-of-attorney', 'notarial-translation', 'apostille'],
-    articles: ['signatures/signature-authentication', 'abroad/what-is-apostille'],
+    articles: ['signatures/signature-authentication-guide', 'abroad/what-is-apostille'],
   },
   {
     slug: 'urgent',

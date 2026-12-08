@@ -56,7 +56,7 @@ const STEPS = [
 
 const HOME_ARTICLES = [
   'power-of-attorney/lasting-power-of-attorney-guide',
-  'wills/notarial-will',
+  'wills/notarial-will-guide',
   'home-visit/notary-in-hospital',
 ];
 

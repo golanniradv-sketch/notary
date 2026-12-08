@@ -41,7 +41,7 @@ export const ARTICLES: Article[] = [
     keyword: 'נוטריון עד הבית',
     updatedAt: UPDATED,
     service: 'signature-authentication',
-    related: ['home-visit/notary-in-hospital', 'signatures/signature-authentication'],
+    related: ['home-visit/notary-in-hospital', 'signatures/signature-authentication-guide'],
     sections: [
       {
         blocks: [
@@ -96,7 +96,7 @@ export const ARTICLES: Article[] = [
     keyword: 'ייפוי כוח מתמשך',
     updatedAt: UPDATED,
     service: 'lasting-power-of-attorney',
-    related: ['home-visit/notary-in-hospital', 'wills/notarial-will'],
+    related: ['home-visit/notary-in-hospital', 'wills/notarial-will-guide'],
     sections: [
       {
         blocks: [
@@ -160,7 +160,7 @@ export const ARTICLES: Article[] = [
   },
   {
     topic: 'wills',
-    slug: 'notarial-will',
+    slug: 'notarial-will-guide',
     title: 'צוואה בפני נוטריון – מתי היא עדיפה על צוואה רגילה',
     seoTitle: 'צוואה בפני נוטריון: מתי היא עדיפה',
     description:
@@ -222,7 +222,7 @@ export const ARTICLES: Article[] = [
     keyword: 'אפוסטיל',
     updatedAt: UPDATED,
     service: 'apostille',
-    related: ['abroad/notarial-translation', 'abroad/life-certificate'],
+    related: ['abroad/notarial-translation-guide', 'abroad/life-certificate-guide'],
     sections: [
       {
         blocks: [
@@ -271,7 +271,7 @@ export const ARTICLES: Article[] = [
     keyword: 'נוטריון לבית חולים',
     updatedAt: UPDATED,
     service: 'notarial-will',
-    related: ['wills/notarial-will', 'power-of-attorney/lasting-power-of-attorney-guide'],
+    related: ['wills/notarial-will-guide', 'power-of-attorney/lasting-power-of-attorney-guide'],
     sections: [
       {
         blocks: [
@@ -312,7 +312,7 @@ export const ARTICLES: Article[] = [
   },
   {
     topic: 'signatures',
-    slug: 'signature-authentication',
+    slug: 'signature-authentication-guide',
     title: 'אישור חתימה נוטריוני – כל מה שצריך לדעת',
     seoTitle: 'אישור חתימה נוטריוני: כל מה שצריך לדעת',
     description:
@@ -361,7 +361,7 @@ export const ARTICLES: Article[] = [
   },
   {
     topic: 'abroad',
-    slug: 'life-certificate',
+    slug: 'life-certificate-guide',
     title: 'תעודת חיים – איך מקבלים בלי לצאת מהבית',
     seoTitle: 'תעודת חיים נוטריונית: איך מקבלים בלי לצאת מהבית',
     description:
@@ -391,7 +391,7 @@ export const ARTICLES: Article[] = [
   },
   {
     topic: 'abroad',
-    slug: 'notarial-translation',
+    slug: 'notarial-translation-guide',
     title: 'תרגום נוטריוני – מה ההבדל מתרגום רגיל',
     seoTitle: 'תרגום נוטריוני: מה ההבדל מתרגום רגיל',
     description:
@@ -399,7 +399,7 @@ export const ARTICLES: Article[] = [
     keyword: 'תרגום נוטריוני',
     updatedAt: UPDATED,
     service: 'notarial-translation',
-    related: ['abroad/what-is-apostille', 'abroad/life-certificate'],
+    related: ['abroad/what-is-apostille', 'abroad/life-certificate-guide'],
     sections: [
       {
         blocks: [

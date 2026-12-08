@@ -7,6 +7,7 @@ import {
   servicePath,
   type Service,
 } from '@/lib/content';
+import { LinkBudget, linkify } from '@/lib/internalLinks';
 import { whatsappMessageFor } from '@/lib/siteConfig';
 import { breadcrumbSchema, faqSchema, JsonLd, webPageSchema } from '@/lib/schema';
 import { ArticleCard, CardGrid } from '@/components/Cards';
@@ -28,6 +29,7 @@ export function ServicePage({ service }: { service: Service }) {
   const audiences = getAudiences().filter((a) => a.services.includes(service.slug));
   const others = getServices().filter((x) => x.slug !== service.slug).slice(0, 6);
   const message = whatsappMessageFor(service.name);
+  const links = new LinkBudget(path);
 
   return (
     <>
@@ -52,7 +54,7 @@ export function ServicePage({ service }: { service: Service }) {
             <div className={s.body} style={{ marginBlockStart: 'var(--s-6)' }}>
               <section>
                 {service.intro.map((p) => (
-                  <p key={p}>{p}</p>
+                  <p key={p}>{linkify(p, links)}</p>
                 ))}
               </section>
 
@@ -63,7 +65,7 @@ export function ServicePage({ service }: { service: Service }) {
                       <h2>למי זה מתאים</h2>
                       <ul className={s.bullets}>
                         {service.forWhom.map((x) => (
-                          <li key={x}>{x}</li>
+                          <li key={x}>{linkify(x, links)}</li>
                         ))}
                       </ul>
                     </section>
@@ -73,7 +75,7 @@ export function ServicePage({ service }: { service: Service }) {
                       <h2>מה מביאים</h2>
                       <ul className={s.bullets}>
                         {service.bring.map((x) => (
-                          <li key={x}>{x}</li>
+                          <li key={x}>{linkify(x, links)}</li>
                         ))}
                       </ul>
                     </section>
@@ -82,7 +84,7 @@ export function ServicePage({ service }: { service: Service }) {
               )}
 
               {service.extra?.map((section, i) => (
-                <ArticleSection key={i} section={section} />
+                <ArticleSection key={i} section={section} links={links} />
               ))}
 
               {service.steps && (
@@ -90,7 +92,7 @@ export function ServicePage({ service }: { service: Service }) {
                   <h2 className={s.sectionHeading}>איך זה עובד</h2>
                   <ol className={s.bullets} data-ordered="true">
                     {service.steps.map((x) => (
-                      <li key={x}>{x}</li>
+                      <li key={x}>{linkify(x, links)}</li>
                     ))}
                   </ol>
                 </section>
@@ -118,11 +120,11 @@ export function ServicePage({ service }: { service: Service }) {
               {service.note && (
                 <aside className={s.note}>
                   <h2>{service.note.title}</h2>
-                  <p>{service.note.text}</p>
+                  <p>{linkify(service.note.text, links)}</p>
                 </aside>
               )}
 
-              <FaqList items={service.faq} title="שאלות קצרות" />
+              <FaqList items={service.faq} title="שאלות קצרות" links={links} />
 
               <section className={s.cta}>
                 <h2 className={s.sectionHeading}>צריכים {service.name}? אנחנו מגיעים אליכם.</h2>

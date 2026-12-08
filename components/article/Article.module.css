@@ -350,3 +350,15 @@
 .priceLinks { display: flex; flex-wrap: wrap; gap: var(--s-3); }
 .priceLinks a { color: var(--accent-dim); font-weight: 700; }
 .links a { display: inline-flex; align-items: center; gap: 0.35rem; }
+
+/* Contextual internal links inside body text (lib/internalLinks.tsx). */
+.body p a:not([class]),
+.body li a:not([class]) {
+  color: var(--accent-dim);
+  font-weight: 600;
+  text-decoration-thickness: 1px;
+}
+.body p a:not([class]):hover,
+.body li a:not([class]):hover {
+  text-decoration-thickness: 2px;
+}

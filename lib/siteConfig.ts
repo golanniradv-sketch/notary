@@ -12,8 +12,12 @@ export const SITE_CONFIG = {
   description:
     'נוטריון מוסמך שמגיע אליכם: אישור חתימה, ייפוי כוח, צוואה, תרגום ואפוסטיל, בבית, בבית החולים, בדיור המוגן או במשרד. מחיר לפי התעריף הקבוע בחוק.',
 
-  /** Production origin. Update once before the first deploy. */
-  url: 'https://www.notary-ad-habayit.co.il',
+  /**
+   * Production origin: canonical URLs, sitemap and structured data all build
+   * on it, so it must be the address the site is actually served from.
+   * Change it here if the site moves to its own domain.
+   */
+  url: 'https://israelnotaryexpress.netlify.app',
   locale: 'he_IL',
   lang: 'he',
   dir: 'rtl' as const,
