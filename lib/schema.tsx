@@ -6,6 +6,7 @@
  * on that page, Article on knowledge articles, BreadcrumbList everywhere.
  */
 
+import { CITIES } from '@/content/cities';
 import { articlePath, type Article } from '@/lib/content';
 import { SITE_CONFIG } from '@/lib/siteConfig';
 
@@ -31,8 +32,7 @@ export function organizationSchema(): object {
     description: SITE_CONFIG.description,
     telephone: `+${SITE_CONFIG.whatsapp}`,
     priceRange: '₪₪',
-    // TODO: replace with the real list of served cities once it is final.
-    areaServed: { '@type': 'Country', name: 'ישראל' },
+    areaServed: CITIES.map((c) => ({ '@type': 'City', name: c.name })),
     contactPoint: [
       {
         '@type': 'ContactPoint',

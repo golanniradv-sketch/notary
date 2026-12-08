@@ -1,3 +1,5 @@
+import Link from 'next/link';
+import { CITIES, cityPath, REGIONS, type Region } from '@/content/cities';
 import { SITE_CONFIG } from '@/lib/siteConfig';
 import { breadcrumbSchema, JsonLd, webPageSchema } from '@/lib/schema';
 import { PageHero } from '@/components/PageHero';
@@ -6,13 +8,6 @@ import { Icon } from '@/components/Icon';
 import { Section } from '@/components/ui/Section';
 import { Breadcrumbs } from '@/components/article/parts';
 import styles from './Pages.module.css';
-
-/**
- * TODO before launch: replace CITIES with the real list. Per the content plan,
- * a dedicated page per city (/areas/<city>/) should only be added with at least
- * 300 words of unique local content — duplicated city pages hurt rankings.
- */
-const CITIES: string[] = ['[עיר]', '[עיר]', '[עיר]', '[עיר]', '[עיר]', '[עיר]'];
 
 const PLACES = [
   { icon: 'home' as const, label: 'בתים פרטיים' },
@@ -42,15 +37,21 @@ export function AreasPage() {
         <Breadcrumbs crumbs={crumbs} />
       </div>
 
-      <Section title="ערים שאנחנו משרתים" lead="לא מצאתם את העיר שלכם? התקשרו, ונבדוק.">
-        <ul className={styles.chips}>
-          {CITIES.map((c, i) => (
-            <li key={`${c}-${i}`}>{c}</li>
-          ))}
-        </ul>
-      </Section>
+      {(Object.keys(REGIONS) as Region[]).map((r, i) => (
+        <Section key={r} tone={i % 2 ? 'sand' : undefined} eyebrow="איפה אפשר לקבל שירות"
+          title={`נוטריון עד הבית ב${REGIONS[r]}`}
+          lead={i === 0 ? 'לחצו על העיר שלכם. לא מצאתם אותה? התקשרו, ונבדוק.' : undefined}>
+          <ul className={styles.chips}>
+            {CITIES.filter((c) => c.region === r).map((c) => (
+              <li key={c.slug}>
+                <Link href={cityPath(c)}>נוטריון {c.inCity}</Link>
+              </li>
+            ))}
+          </ul>
+        </Section>
+      ))}
 
-      <Section tone="sand" title="לאיזה מקומות" lead="הנוטריון מגיע לכל מקום שבו נוח לחותם.">
+      <Section title="לאיזה מקומות" lead="הנוטריון מגיע לכל מקום שבו נוח לחותם.">
         <ul className={styles.chips}>
           {PLACES.map((p) => (
             <li key={p.label}>

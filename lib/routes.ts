@@ -19,6 +19,7 @@ import {
   type Service,
   type Topic,
 } from '@/lib/content';
+import { CITIES, cityPath, type City } from '@/content/cities';
 
 export type LegalPageId = 'privacy' | 'terms' | 'accessibility';
 
@@ -31,6 +32,7 @@ export type Route =
   | { kind: 'calculator' }
   | { kind: 'how-it-works' }
   | { kind: 'areas' }
+  | { kind: 'city'; city: City }
   | { kind: 'knowledge' }
   | { kind: 'topic'; topic: Topic }
   | { kind: 'article'; article: Article }
@@ -156,6 +158,9 @@ export function resolveRoute(segments: string[]): Route | null {
   const audience = getAudiences().find((a) => audiencePath(a) === path);
   if (audience) return { kind: 'audience', audience };
 
+  const city = CITIES.find((c) => cityPath(c) === path);
+  if (city) return { kind: 'city', city };
+
   const topic = getTopics().find((t) => topicPath(t) === path);
   if (topic) return { kind: 'topic', topic };
 
@@ -172,6 +177,7 @@ export function getAllPaths(): string[] {
     ...STATIC_ROUTES.map((r) => r.path),
     ...getServices().map(servicePath),
     ...getAudiences().map(audiencePath),
+    ...CITIES.map(cityPath),
     ...getTopics().map(topicPath),
     ...getArticles().map(articlePath),
   ];

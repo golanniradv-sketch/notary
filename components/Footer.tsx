@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { CITIES, cityPath } from '@/content/cities';
 import { Logo } from '@/components/Logo';
 import { CallButton, PhoneLink, WhatsAppButton } from '@/components/ContactActions';
 import { getFooterColumns, LEGAL_LINKS } from '@/lib/navigation';
@@ -67,6 +68,19 @@ export function Footer() {
             </div>
           </div>
         </div>
+
+        <nav className={styles.areas} aria-label="אזורי שירות">
+          <h2 className={styles.colTitle}>
+            <Link href="/areas/">איפה אפשר לקבל שירות</Link>
+          </h2>
+          <ul className={styles.areasList}>
+            {CITIES.map((c) => (
+              <li key={c.slug}>
+                <Link href={cityPath(c)}>נוטריון {c.inCity}</Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
 
         <section className={styles.sources} aria-labelledby="footer-sources">
           <h2 id="footer-sources" className={styles.colTitle}>מקורות ומידע רשמי</h2>

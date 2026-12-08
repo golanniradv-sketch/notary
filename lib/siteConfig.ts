@@ -32,7 +32,7 @@ export const SITE_CONFIG = {
   },
 
   /** Free-text service area, shown wherever the site says where we go. */
-  serviceArea: '[להשלים: לדוגמה גוש דן, השרון והמרכז]',
+  serviceArea: 'גוש דן, השרון והשפלה',
   /** How quickly the office calls back, shown next to forms. */
   callbackMinutes: '[X]',
   hours: '[להשלים: לדוגמה א׳–ה׳ 08:00–20:00, ו׳ 08:00–13:00]',

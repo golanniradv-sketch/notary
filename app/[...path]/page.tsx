@@ -11,6 +11,8 @@ import { PricingPage } from '@/components/pages/PricingPage';
 import { CalculatorPage } from '@/components/pages/CalculatorPage';
 import { HowItWorksPage } from '@/components/pages/HowItWorksPage';
 import { AreasPage } from '@/components/pages/AreasPage';
+import { CityPage, cityDescription, cityTitle } from '@/components/pages/CityPage';
+import { cityPath } from '@/content/cities';
 import { KnowledgePage } from '@/components/pages/KnowledgePage';
 import { TopicPage } from '@/components/pages/TopicPage';
 import { ArticlePage } from '@/components/pages/ArticlePage';
@@ -39,6 +41,8 @@ function meta(route: Route, url: string): { title: string; description: string; 
       return { title: route.audience.seoTitle, description: route.audience.description, absolute: false };
     case 'article':
       return { title: route.article.seoTitle, description: route.article.description, absolute: false };
+    case 'city':
+      return { title: cityTitle(route.city), description: cityDescription(route.city), absolute: true };
     case 'topic':
       return { title: route.topic.name, description: route.topic.blurb, absolute: false };
     default: {
@@ -60,6 +64,8 @@ function canonicalFor(route: Route, fallback: string): string {
       return audiencePath(route.audience);
     case 'article':
       return articlePath(route.article);
+    case 'city':
+      return cityPath(route.city);
     case 'topic':
       return topicPath(route.topic);
     default:
@@ -73,10 +79,10 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
   if (!route) return { title: 'העמוד לא נמצא' };
 
   const url = canonicalFor(route, `/${path.map((s) => decodeURIComponent(s)).join('/')}/`);
-  const { title, description } = meta(route, url);
+  const { title, description, absolute } = meta(route, url);
 
   return {
-    title,
+    title: absolute ? { absolute: title } : title,
     description,
     alternates: { canonical: url },
     openGraph: {
@@ -111,6 +117,8 @@ export default async function CatchAllPage({ params }: { params: Promise<Params>
       return <HowItWorksPage />;
     case 'areas':
       return <AreasPage />;
+    case 'city':
+      return <CityPage city={route.city} />;
     case 'knowledge':
       return <KnowledgePage />;
     case 'topic':
