@@ -69,7 +69,7 @@
    1240px container, and that container does not grow with the viewport — so
    the compact spacing applies at every width where the nav is shown. */
 @media (min-width: 69rem) {
-  .navLink { padding: 0.6rem 0.4rem; font-size: 0.8438rem; }
+  .navLink { padding: 0.6rem 0.55rem; font-size: 0.9375rem; }
   .nav { gap: 0; }
 }
 

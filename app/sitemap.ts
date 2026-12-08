@@ -3,6 +3,8 @@ import { getAllPaths } from '@/lib/routes';
 import { SITE_CONFIG } from '@/lib/siteConfig';
 
 /** Machine-readable sitemap covering every rendered page. */
+export const dynamic = 'force-static';
+
 export default function sitemap(): MetadataRoute.Sitemap {
   const abs = (p: string) => new URL(p, SITE_CONFIG.url).toString();
   const lastModified = '2026-12-08';

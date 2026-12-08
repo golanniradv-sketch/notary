@@ -51,7 +51,8 @@ export const metadata: Metadata = {
     title: SITE_CONFIG.siteName,
     description: SITE_CONFIG.description,
   },
-  robots: { index: true, follow: true },
+  // Previews (NEXT_PUBLIC_NOINDEX=1) must never be indexed.
+  robots: process.env.NEXT_PUBLIC_NOINDEX === '1' ? { index: false, follow: false } : { index: true, follow: true },
   // Verification tokens are added once the real properties exist; none invented.
   ...(SITE_CONFIG.analytics.googleSiteVerification
     ? { verification: { google: SITE_CONFIG.analytics.googleSiteVerification } }

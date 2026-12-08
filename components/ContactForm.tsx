@@ -1,5 +1,6 @@
 'use client';
 
+import Link from 'next/link';
 import { useState, type FormEvent } from 'react';
 import { track } from '@/lib/analytics';
 import { validate, type ContactSubmission } from '@/lib/formAdapter';
@@ -64,11 +65,16 @@ export function ContactForm({ services, defaultService }: ContactFormProps) {
     track('form_submit');
 
     try {
-      const res = await fetch('/api/contact', {
+      const res = await fetch(`${process.env.NEXT_PUBLIC_BASE_PATH ?? ''}/api/contact`, {
         method: 'POST',
         headers: { 'content-type': 'application/json' },
         body: JSON.stringify(submission),
       });
+      // A static preview (e.g. GitHub Pages) has no API: say so honestly.
+      if (res.status === 404 || res.status === 405) {
+        setStatus('not_configured');
+        return;
+      }
       const body = (await res.json()) as { status: Status };
       setStatus(body.status === 'sent' ? 'sent' : body.status === 'not_configured' ? 'not_configured' : 'error');
     } catch {
@@ -183,7 +189,7 @@ export function ContactForm({ services, defaultService }: ContactFormProps) {
       <label className={styles.consent}>
         <input type="checkbox" name="consent" aria-invalid={errors.includes('consent')} />
         <span>
-          קראתי ואני מסכים/ה ל<a href="/privacy/">מדיניות הפרטיות</a>.
+          קראתי ואני מסכים/ה ל<Link href="/privacy/">מדיניות הפרטיות</Link>.
         </span>
       </label>
 

@@ -144,3 +144,15 @@
 .article[data-plain='true'] { grid-template-rows: 1fr; }
 .article[data-plain='true'] .articleBody { padding: var(--s-5) var(--s-5) var(--s-6); }
 .article[data-plain='true'] .articleTitle { font-size: var(--fs-h4); }
+
+/* Phones: service cards become compact rows, icon beside the title. */
+@media (max-width: 33.99rem) {
+  .service {
+    grid-template-columns: auto minmax(0, 1fr);
+    column-gap: var(--s-4);
+    row-gap: var(--s-1);
+    padding: var(--s-5);
+  }
+  .serviceIcon { grid-row: span 3; inline-size: 2.25rem; block-size: 2.25rem; }
+  .serviceMore { margin-block-start: var(--s-1); }
+}

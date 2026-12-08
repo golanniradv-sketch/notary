@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import { breadcrumbSchema, JsonLd, webPageSchema } from '@/lib/schema';
 import { PageHero } from '@/components/PageHero';
 import { CTASection } from '@/components/CTASection';
@@ -60,9 +61,9 @@ export function HowItWorksPage() {
             ))}
           </ul>
           <p>
-            <a href="/knowledge/checklists/" style={{ color: 'var(--accent-dim)', fontWeight: 700 }}>
+            <Link href="/knowledge/checklists/" style={{ color: 'var(--accent-dim)', fontWeight: 700 }}>
               לרשימות המסמכים המלאות לפי שירות ←
-            </a>
+            </Link>
           </p>
         </div>
       </Section>

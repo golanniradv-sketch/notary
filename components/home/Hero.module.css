@@ -96,3 +96,9 @@
   .badge[data-pos='top'] { inset-inline-end: 0; }
   .badge[data-pos='bottom'] { inset-inline-start: 0; }
 }
+
+/* On phones the copy and the two actions are the first screen; the drawing
+   would push them below the fold. */
+@media (max-width: 40rem) {
+  .visual { display: none; }
+}

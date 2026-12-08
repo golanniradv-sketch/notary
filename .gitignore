@@ -1,7 +1,8 @@
-node_modules/
-.next/
-out/
 *.tsbuildinfo
-next-env.d.ts
-.env*.local
 .DS_Store
+.env*.local
+.next/
+next-env.d.ts
+node_modules/
+out
+out/

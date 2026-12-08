@@ -4,7 +4,7 @@ import { breadcrumbSchema, JsonLd, webPageSchema } from '@/lib/schema';
 import { PageHero } from '@/components/PageHero';
 import { ArticleCard, CardGrid, ServiceCard } from '@/components/Cards';
 import { CTASection } from '@/components/CTASection';
-import { CallButton, WhatsAppButton } from '@/components/ContactActions';
+import { CallButton, PhoneLink, WhatsAppButton } from '@/components/ContactActions';
 import { Icon } from '@/components/Icon';
 import { OrderSection } from '@/components/OrderSection';
 import { Section } from '@/components/ui/Section';
@@ -39,10 +39,18 @@ export function AudiencePage({ audience }: { audience: Audience }) {
       </div>
 
       <Section>
-        <div className={styles.prose}>
-          {audience.intro.map((p) => (
-            <p key={p} className="lead">{p}</p>
-          ))}
+        <div className={styles.intro}>
+          <div className={styles.prose}>
+            {audience.intro.map((p) => (
+              <p key={p} className="lead">{p}</p>
+            ))}
+          </div>
+          <aside className={styles.introCard}>
+            <Icon name={audience.icon} />
+            <h2>מתאמים ביקור</h2>
+            <p>התקשרו או שלחו וואטסאפ עם צילום המסמך. נבדוק זמינות ונחזור עם מחיר מלא.</p>
+            <PhoneLink className={styles.phone} source={`audience-card:${audience.slug}`} />
+          </aside>
         </div>
       </Section>
 

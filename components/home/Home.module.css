@@ -111,3 +111,7 @@
 .faqAside h3 { font-size: var(--fs-h3); color: var(--paper); }
 .faqAside p { color: var(--text-on-dark-muted); line-height: 1.65; }
 .faqAside a.link { color: var(--accent); font-weight: 700; }
+
+@media (max-width: 30rem) {
+  .trustGrid { grid-template-columns: 1fr; gap: var(--s-3); padding-block: var(--s-5); }
+}
