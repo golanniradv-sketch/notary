@@ -18,7 +18,7 @@ export function Footer() {
             <Logo variant="light" />
             <p className={styles.brandText}>{SITE_CONFIG.description}</p>
             <p className={styles.brandNote}>
-              {SITE_CONFIG.notary.name} · נוטריון, רישיון מס׳ {SITE_CONFIG.notary.licenseNumber}
+              נוטריון מוסמך, רישיון מס׳ {SITE_CONFIG.notary.licenseNumber}
             </p>
           </div>
 

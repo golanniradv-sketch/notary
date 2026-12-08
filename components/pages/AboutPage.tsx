@@ -28,7 +28,7 @@ export function AboutPage() {
         ]}
       />
 
-      <PageHero eyebrow="אודות" title={`נעים להכיר, ${notary.name}`} lead="הנוטריון בא אליכם, לא להפך." />
+      <PageHero eyebrow="אודות" title="נעים להכיר" lead="הנוטריון בא אליכם, לא להפך." />
 
       <div className="container">
         <Breadcrumbs crumbs={crumbs} />
@@ -38,7 +38,7 @@ export function AboutPage() {
         <div className={styles.intro}>
           <div className={`prose ${styles.introText}`}>
             <p>
-              אני {notary.name}, עורך דין ונוטריון מוסמך משנת {notary.since}, מספר רישיון נוטריון{' '}
+              אני עורך דין ונוטריון מוסמך משנת {notary.since}, מספר רישיון נוטריון{' '}
               {notary.licenseNumber}. הקמתי את &quot;נוטריון עד הבית&quot; אחרי שראיתי שוב ושוב משפחות
               שמתרוצצות כדי להביא הורה מבוגר למשרד, או נתקעות כי מישהו מאושפז. השירות שלי בנוי על
               רעיון פשוט: הנוטריון בא אליכם, לא להפך.

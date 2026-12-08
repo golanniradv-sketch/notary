@@ -22,9 +22,8 @@ export const SITE_CONFIG = {
   lang: 'he',
   dir: 'rtl' as const,
 
-  /** The notary's details. Shown on the about page and in the footer. */
+  /** The notary's details. No personal name anywhere on the site (owner's rule). */
   notary: {
-    name: '[שם הנוטריון]',
     licenseNumber: '[מספר רישיון נוטריון]',
     since: '[שנה]',
     languages: '[עברית, אנגלית, שפה נוספת]',
