@@ -31,7 +31,7 @@
 .field select:focus,
 .field textarea:focus {
   border-color: var(--accent);
-  box-shadow: 0 0 0 3px rgb(240 138 93 / 22%);
+  box-shadow: 0 0 0 3px rgb(163 22 29 / 22%);
   outline: none;
 }
 
@@ -54,7 +54,7 @@
   cursor: pointer;
 }
 
-.radio:has(input:checked) { border-color: var(--accent); background: rgb(240 138 93 / 12%); }
+.radio:has(input:checked) { border-color: var(--accent); background: rgb(163 22 29 / 12%); }
 .radio input { accent-color: var(--accent-dim); inline-size: 1rem; block-size: 1rem; }
 
 .consent {

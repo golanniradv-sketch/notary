@@ -46,8 +46,9 @@
   inline-size: 2.5rem;
   block-size: 2.5rem;
   margin-block-end: var(--s-2);
-  background: var(--accent);
-  color: var(--ink);
+  background: var(--paper);
+  color: var(--accent);
+  border: 1.5px solid var(--accent);
   border-radius: 50%;
   font-family: var(--font-display);
   font-weight: 700;
@@ -83,7 +84,7 @@
 .card h2, .card h3 { font-size: var(--fs-h4); }
 .card p { color: var(--text-muted); line-height: 1.65; }
 
-.cardDark { background: var(--ink); border-color: var(--ink); color: var(--text-on-dark); }
+.cardDark { --accent: var(--gold-soft); --accent-dim: var(--gold-soft); background: var(--ink); border-color: var(--ink); color: var(--text-on-dark); }
 .cardDark h2, .cardDark h3 { color: var(--paper); }
 .cardDark p { color: var(--text-on-dark-muted); }
 
@@ -210,6 +211,9 @@
   justify-items: start;
   padding: var(--s-6);
   background: var(--ink);
+  --accent: var(--gold-soft);
+  --accent-dim: var(--gold-soft);
+  --accent-hi: #e8d4a8;
   border-radius: var(--r-lg);
   color: var(--text-on-dark);
 }

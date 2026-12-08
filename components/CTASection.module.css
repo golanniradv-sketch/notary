@@ -7,15 +7,10 @@
   isolation: isolate;
 }
 
-.wrap[data-tone='dark']::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background: radial-gradient(50rem 22rem at 0% 100%, rgb(31 122 122 / 50%), transparent 65%);
-}
 
-.wrap[data-tone='accent'] { background: var(--accent); color: var(--ink); }
+/* Seal-red band. */
+.wrap[data-tone='accent'] { background: var(--accent); color: var(--paper); }
+.wrap[data-tone='accent'] .title { color: var(--paper); }
 
 .inner {
   display: grid;
@@ -44,7 +39,7 @@
 }
 
 .wrap[data-tone='dark'] .note { color: var(--text-on-dark-muted); }
-.wrap[data-tone='accent'] .note { border-inline-start-color: var(--ink); color: rgb(15 46 56 / 80%); }
+.wrap[data-tone='accent'] .note { border-inline-start-color: var(--ink); color: rgb(255 253 248 / 85%); }
 
 .actions {
   display: flex;

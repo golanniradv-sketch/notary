@@ -14,6 +14,9 @@
   gap: var(--s-3);
   padding: var(--s-6);
   background: var(--ink);
+  --accent: var(--gold-soft);
+  --accent-dim: var(--gold-soft);
+  --accent-hi: #e8d4a8;
   border-radius: var(--r-lg);
   color: var(--text-on-dark);
 }

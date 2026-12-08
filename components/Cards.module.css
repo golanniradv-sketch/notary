@@ -56,13 +56,15 @@
 
 /* One promoted card per grid, filled with the accent. */
 .service[data-featured='true'] {
-  background: var(--accent);
-  border-color: var(--accent);
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--text-on-dark);
 }
+.service[data-featured='true'] .serviceTitle { color: var(--paper); }
 .service[data-featured='true'] .serviceIcon,
-.service[data-featured='true'] .serviceMore { color: var(--ink); }
-.service[data-featured='true'] .serviceText { color: rgb(15 46 56 / 80%); }
-.service[data-featured='true']:hover { background: var(--accent-hi); }
+.service[data-featured='true'] .serviceMore { color: var(--gold-soft); }
+.service[data-featured='true'] .serviceText { color: var(--text-on-dark-muted); }
+.service[data-featured='true']:hover { background: var(--ink-2); }
 
 /* On the dark band cards sit as light plates. */
 .onDark .service {

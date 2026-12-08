@@ -1,44 +1,42 @@
 /*
  * Design tokens for נוטריון עד הבית.
  *
- * Palette: a deep teal ink for trust and legibility, a warm coral for every
- * action (call, WhatsApp, order), and a cool mint-tinted paper for alternating
- * bands. Coral is reserved for actions so it keeps meaning "do this".
- *
- * Components reference these variables only; no component hard-codes a colour,
- * radius or spacing value.
+ * Palette taken from the logo: iron-gall ink for text, sealing-wax red for
+ * every action, a thin gold for rules and details, on warm paper. Square-ish
+ * corners and hairline rules instead of soft cards: a notarial document, not
+ * an app.
  */
 
 :root {
   /* --- brand ---------------------------------------------------------- */
-  --ink: #0f2e38;
-  --ink-2: #163c49;
-  --ink-3: #2f5563;
-  --accent: #f08a5d;
-  --accent-hi: #f6a37f;
+  --ink: #1b2230;
+  --ink-2: #283142;
+  --ink-3: #3d475a;
+  --accent: #a3161d;
+  --accent-hi: #bf1f27;
   /* Accent for text on white: darker so it passes AA at body sizes. */
-  --accent-dim: #a9481f;
-  --teal: #1f7a7a;
-  --teal-soft: #d8ecea;
+  --accent-dim: #8e1219;
+  --teal: #9a7433;
+  --teal-soft: #f2e8d2;
 
-  --paper: #ffffff;
-  --sand: #f1f6f5;
-  --sand-2: #e2eceb;
+  --paper: #fffdf8;
+  --sand: #f7f2e8;
+  --sand-2: #ece4d3;
 
   /* --- text ----------------------------------------------------------- */
-  --text: #14262c;
-  --text-muted: #4e5f65;
-  --text-faint: #74858a;
-  --text-on-dark: #f3f8f8;
-  --text-on-dark-muted: #a9c3c6;
+  --text: #1d222b;
+  --text-muted: #555b66;
+  --text-faint: #7d828b;
+  --text-on-dark: #f8f4ea;
+  --text-on-dark-muted: #c3bcab;
 
   /* --- lines and surfaces --------------------------------------------- */
-  --line: #dbe5e4;
-  --line-strong: #bfcfcd;
-  --line-on-dark: #28505c;
+  --line: #e6decd;
+  --line-strong: #cdbf9f;
+  --line-on-dark: #3a4356;
   /* Section marker rule. */
   --rule: var(--teal);
-  --surface: #ffffff;
+  --surface: #fffefb;
   --surface-alt: var(--sand);
 
   /* --- feedback ------------------------------------------------------- */
@@ -64,24 +62,28 @@
   --section-y-lg: clamp(4rem, 8vw, 7rem);
 
   /* --- radii ---------------------------------------------------------- */
-  --r-sm: 4px;
-  --r-md: 10px;
-  --r-lg: 16px;
-  --r-xl: 22px;
+  --r-sm: 2px;
+  --r-md: 4px;
+  --r-lg: 6px;
+  --r-xl: 8px;
   --r-pill: 999px;
 
   /* --- elevation ------------------------------------------------------ */
-  --shadow-sm: 0 1px 2px rgb(15 46 56 / 6%), 0 2px 6px rgb(15 46 56 / 4%);
-  --shadow-md: 0 4px 12px rgb(15 46 56 / 8%), 0 12px 28px rgb(15 46 56 / 6%);
-  --shadow-lg: 0 10px 30px rgb(15 46 56 / 12%), 0 24px 60px rgb(15 46 56 / 10%);
-  --shadow-accent: 0 6px 20px rgb(240 138 93 / 32%);
+  --shadow-sm: 0 1px 0 rgb(27 34 48 / 5%);
+  --shadow-md: 0 2px 10px rgb(27 34 48 / 7%);
+  --shadow-lg: 0 6px 24px rgb(27 34 48 / 10%);
+  --shadow-accent: none;
 
   /* --- type ----------------------------------------------------------- */
   --font-sans: var(--font-assistant), 'Assistant', 'Noto Sans Hebrew',
     system-ui, -apple-system, 'Segoe UI', Arial, sans-serif;
 
   /* Headings only. See the note in app/layout.tsx. */
-  --font-display: var(--font-rubik), 'Rubik', 'Assistant', system-ui, sans-serif;
+  --font-display: var(--font-frank), 'Frank Ruhl Libre', 'David Libre', Georgia, serif;
+  --gold: #9a7433;
+  --seal: #a3161d;
+  --seal-hi: #bf1f27;
+  --gold-soft: #d9c18f;
 
   --fs-eyebrow: 0.8125rem;
   --fs-sm: 0.875rem;

@@ -4,7 +4,7 @@
 .section[data-tone='sand'] { background: var(--sand); }
 .section[data-tone='sand2'] { background: var(--sand-2); }
 
-/* Deep teal band. */
+/* Ink band. */
 .section[data-tone='dark'] {
   position: relative;
   background: var(--ink);
@@ -12,14 +12,6 @@
   isolation: isolate;
 }
 
-/* Soft teal glow in one corner. */
-.section[data-tone='dark']::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background: radial-gradient(48rem 24rem at 100% 0%, rgb(31 122 122 / 45%), transparent 65%);
-}
 
 .head {
   display: grid;

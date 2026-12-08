@@ -1,32 +1,32 @@
-/* Compact banner for hubs and inner pages: deep teal with a soft glow. */
+/* Inner-page banner: warm paper with a double gold rule beneath, like the
+   head of a formal document. */
 
 .hero {
   position: relative;
-  display: grid;
-  align-items: center;
-  min-block-size: 15rem;
-  padding-block: var(--s-9);
-  background:
-    radial-gradient(60rem 26rem at 10% 120%, rgb(31 122 122 / 55%), transparent 60%),
-    radial-gradient(30rem 18rem at 95% -20%, rgb(240 138 93 / 22%), transparent 70%),
-    var(--ink);
-  color: var(--text-on-dark);
-  overflow: hidden;
+  padding-block: var(--s-9) var(--s-8);
+  background: var(--sand);
+  color: var(--text);
+  border-block-end: 1px solid var(--gold-soft);
+  box-shadow: 0 3px 0 var(--sand), 0 4px 0 var(--gold-soft);
+  margin-block-end: 4px;
 }
 
-.inner { display: grid; gap: var(--s-3); max-inline-size: 60ch; }
+.inner { display: grid; gap: var(--s-3); max-inline-size: 62ch; }
 
 .eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-3);
   color: var(--accent);
-  font-size: var(--fs-eyebrow);
-  font-weight: 800;
-  letter-spacing: 0.06em;
+  font-size: var(--fs-sm);
+  font-weight: 700;
 }
+.eyebrow::before { content: ''; inline-size: 2rem; block-size: 1px; background: var(--gold); }
 
-.title { font-size: var(--fs-h1); color: var(--paper); }
+.title { font-size: var(--fs-h1); color: var(--ink); font-weight: 900; }
 
 .lead {
   font-size: var(--fs-lead);
   line-height: 1.7;
-  color: var(--text-on-dark-muted);
+  color: var(--text-muted);
 }

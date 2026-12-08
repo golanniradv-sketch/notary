@@ -2,7 +2,7 @@
   position: fixed;
   inset: 0;
   z-index: 140;
-  background: rgb(15 46 56 / 55%);
+  background: rgb(27 34 48 / 55%);
   backdrop-filter: blur(2px);
 }
 

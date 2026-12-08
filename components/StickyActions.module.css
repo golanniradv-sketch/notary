@@ -56,7 +56,7 @@
   grid-template-columns: repeat(3, 1fr);
   background: var(--paper);
   border-block-start: 1px solid var(--line);
-  box-shadow: 0 -4px 18px rgb(15 46 56 / 8%);
+  box-shadow: 0 -4px 18px rgb(27 34 48 / 8%);
   padding-block-end: env(safe-area-inset-bottom);
 }
 
@@ -79,7 +79,7 @@
 .barItem svg { inline-size: 1.3rem; block-size: 1.3rem; }
 .barItem + .barItem { border-inline-start: 1px solid var(--line); }
 
-.barItem[data-primary='true'] { background: var(--accent); color: var(--ink); }
+.barItem[data-primary='true'] { background: var(--accent); color: var(--paper); }
 .barItem:not([data-primary]) svg { color: var(--teal); }
 
 .barItem[data-disabled='true'] {

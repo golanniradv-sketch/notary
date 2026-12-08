@@ -111,6 +111,9 @@ p {
   z-index: 200;
   padding: var(--s-3) var(--s-5);
   background: var(--ink);
+  --accent: var(--gold-soft);
+  --accent-dim: var(--gold-soft);
+  --accent-hi: #e8d4a8;
   color: var(--text-on-dark);
   border-radius: 0 0 var(--r-md) var(--r-md);
   font-weight: 600;
@@ -225,4 +228,12 @@ p {
 /* The fixed mobile action bar must not sit on top of page content. */
 @media (max-width: 47.99rem) {
   body { padding-block-end: calc(58px + env(safe-area-inset-bottom)); }
+}
+
+/* On ink surfaces, red text and marks lose contrast: the accent becomes the
+   logo's gold there. Buttons use --seal directly, so they stay red. */
+[data-tone='dark'], footer, .on-ink {
+  --accent: var(--gold-soft);
+  --accent-dim: var(--gold-soft);
+  --accent-hi: #e8d4a8;
 }

@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from 'next';
-import { Assistant, Rubik } from 'next/font/google';
+import { Assistant, Frank_Ruhl_Libre } from 'next/font/google';
 import { Header } from '@/components/Header';
 import { Footer } from '@/components/Footer';
 import { StickyActions } from '@/components/StickyActions';
@@ -8,16 +8,15 @@ import { SITE_CONFIG } from '@/lib/siteConfig';
 import '@/styles/globals.css';
 
 /**
- * Rubik for headings: rounded, friendly and very legible in Hebrew, which suits
- * a service whose audience is often older and often in a hurry. Assistant for
- * body text and UI: open and calm at reading sizes. Both are self-hosted by
- * next/font, so there is no render-blocking Google request.
+ * Frank Ruhl Libre for headings: a classic Hebrew book face that gives the
+ * official, documentary tone of a notary. Assistant for body text and UI:
+ * open and calm at reading sizes. Both are self-hosted by next/font.
  */
-const display = Rubik({
+const display = Frank_Ruhl_Libre({
   subsets: ['hebrew', 'latin'],
-  weight: ['500', '600', '700'],
+  weight: ['500', '700', '900'],
   display: 'swap',
-  variable: '--font-rubik',
+  variable: '--font-frank',
   preload: true,
 });
 
@@ -60,7 +59,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: '#0f2e38',
+  themeColor: '#1b2230',
   width: 'device-width',
   initialScale: 1,
 };
