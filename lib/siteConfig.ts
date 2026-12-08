@@ -36,7 +36,7 @@ export const SITE_CONFIG = {
   officeAddress: '[להשלים: כתובת המשרד]',
   paymentMethods: '[להשלים: לדוגמה מזומן, העברה בנקאית, אשראי, ביט]',
 
-  /** Display form, used in every visible label. TODO: confirm before launch. */
+  /** Display form, used in every visible label. Confirmed by owner. */
   phone: '055-2625128',
   /** Dial form for tel: links. */
   phoneDial: '0552625128',
