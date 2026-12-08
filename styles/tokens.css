@@ -1,0 +1,110 @@
+/*
+ * Design tokens for נוטריון עד הבית.
+ *
+ * Palette: a deep teal ink for trust and legibility, a warm coral for every
+ * action (call, WhatsApp, order), and a cool mint-tinted paper for alternating
+ * bands. Coral is reserved for actions so it keeps meaning "do this".
+ *
+ * Components reference these variables only; no component hard-codes a colour,
+ * radius or spacing value.
+ */
+
+:root {
+  /* --- brand ---------------------------------------------------------- */
+  --ink: #0f2e38;
+  --ink-2: #163c49;
+  --ink-3: #2f5563;
+  --accent: #f08a5d;
+  --accent-hi: #f6a37f;
+  /* Accent for text on white: darker so it passes AA at body sizes. */
+  --accent-dim: #a9481f;
+  --teal: #1f7a7a;
+  --teal-soft: #d8ecea;
+
+  --paper: #ffffff;
+  --sand: #f1f6f5;
+  --sand-2: #e2eceb;
+
+  /* --- text ----------------------------------------------------------- */
+  --text: #14262c;
+  --text-muted: #4e5f65;
+  --text-faint: #74858a;
+  --text-on-dark: #f3f8f8;
+  --text-on-dark-muted: #a9c3c6;
+
+  /* --- lines and surfaces --------------------------------------------- */
+  --line: #dbe5e4;
+  --line-strong: #bfcfcd;
+  --line-on-dark: #28505c;
+  /* Section marker rule. */
+  --rule: var(--teal);
+  --surface: #ffffff;
+  --surface-alt: var(--sand);
+
+  /* --- feedback ------------------------------------------------------- */
+  --whatsapp: #25d366;
+  --whatsapp-ink: #0b6b32;
+  --danger: #9b2c2c;
+
+  /* --- spacing scale (4px base) --------------------------------------- */
+  --s-1: 0.25rem;
+  --s-2: 0.5rem;
+  --s-3: 0.75rem;
+  --s-4: 1rem;
+  --s-5: 1.5rem;
+  --s-6: 2rem;
+  --s-7: 2.5rem;
+  --s-8: 3rem;
+  --s-9: 4rem;
+  --s-10: 5rem;
+  --s-11: 6.5rem;
+
+  /* Vertical rhythm for full-width sections. */
+  --section-y: clamp(3rem, 6vw, 5.5rem);
+  --section-y-lg: clamp(4rem, 8vw, 7rem);
+
+  /* --- radii ---------------------------------------------------------- */
+  --r-sm: 4px;
+  --r-md: 10px;
+  --r-lg: 16px;
+  --r-xl: 22px;
+  --r-pill: 999px;
+
+  /* --- elevation ------------------------------------------------------ */
+  --shadow-sm: 0 1px 2px rgb(15 46 56 / 6%), 0 2px 6px rgb(15 46 56 / 4%);
+  --shadow-md: 0 4px 12px rgb(15 46 56 / 8%), 0 12px 28px rgb(15 46 56 / 6%);
+  --shadow-lg: 0 10px 30px rgb(15 46 56 / 12%), 0 24px 60px rgb(15 46 56 / 10%);
+  --shadow-accent: 0 6px 20px rgb(240 138 93 / 32%);
+
+  /* --- type ----------------------------------------------------------- */
+  --font-sans: var(--font-assistant), 'Assistant', 'Noto Sans Hebrew',
+    system-ui, -apple-system, 'Segoe UI', Arial, sans-serif;
+
+  /* Headings only. See the note in app/layout.tsx. */
+  --font-display: var(--font-rubik), 'Rubik', 'Assistant', system-ui, sans-serif;
+
+  --fs-eyebrow: 0.8125rem;
+  --fs-sm: 0.875rem;
+  --fs-base: 1.0625rem;
+  --fs-lead: clamp(1.0625rem, 0.4vw + 1rem, 1.25rem);
+  --fs-h4: clamp(1.0625rem, 0.5vw + 0.95rem, 1.25rem);
+  --fs-h3: clamp(1.3125rem, 0.9vw + 1.05rem, 1.625rem);
+  --fs-h2: clamp(1.875rem, 2.6vw + 1.1rem, 3rem);
+  --fs-h1: clamp(2.125rem, 3.4vw + 1.2rem, 3.75rem);
+  --fs-hero: clamp(2.25rem, 4.4vw + 1rem, 4.25rem);
+
+  --lh-tight: 1.18;
+  --lh-snug: 1.35;
+  --lh-body: 1.75;
+
+  /* --- layout --------------------------------------------------------- */
+  --container: 1240px;
+  --container-narrow: 820px;
+  --header-h: 84px;
+  --topbar-h: 40px;
+
+  --focus-ring: 3px solid var(--accent);
+  --focus-offset: 2px;
+}
+
+/* Single light theme by design. Dark surfaces are explicit sections, not a mode. */

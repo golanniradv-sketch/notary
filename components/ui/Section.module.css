@@ -1,0 +1,41 @@
+.section { padding-block: var(--section-y); }
+.section[data-size='lg'] { padding-block: var(--section-y-lg); }
+
+.section[data-tone='sand'] { background: var(--sand); }
+.section[data-tone='sand2'] { background: var(--sand-2); }
+
+/* Deep teal band. */
+.section[data-tone='dark'] {
+  position: relative;
+  background: var(--ink);
+  color: var(--text-on-dark);
+  isolation: isolate;
+}
+
+/* Soft teal glow in one corner. */
+.section[data-tone='dark']::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: radial-gradient(48rem 24rem at 100% 0%, rgb(31 122 122 / 45%), transparent 65%);
+}
+
+.head {
+  display: grid;
+  gap: var(--s-3);
+  max-inline-size: 62ch;
+  margin-block-end: var(--s-7);
+}
+
+.head[data-align='center'] {
+  justify-items: center;
+  text-align: center;
+  margin-inline: auto;
+}
+
+.title { font-size: var(--fs-h2); }
+.section[data-tone='dark'] .title { color: var(--paper); }
+
+.lead { font-size: var(--fs-lead); line-height: 1.7; color: var(--text-muted); }
+.section[data-tone='dark'] .lead { color: var(--text-on-dark-muted); }
