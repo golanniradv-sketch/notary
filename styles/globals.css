@@ -217,8 +217,8 @@ p {
 }
 
 .logo-mark {
-  inline-size: 44px;
-  block-size: 44px;
+  inline-size: auto;
+  block-size: 58px;
   flex: none;
 }
 

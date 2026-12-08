@@ -1,9 +1,9 @@
 import { SITE_CONFIG } from '@/lib/siteConfig';
 
 /**
- * Mark: a house outline holding a round notary stamp with a tick — "the
- * notary's stamp, at your home". Drawn as vector art so it stays crisp at any
- * size and works on light and dark surfaces.
+ * Mark: a red wax notary seal inside a house drawn in ink, with a scribe's
+ * quill still finishing the last stroke. Served as a static SVG (the seal is
+ * an embedded raster), with a white-line version for dark surfaces.
  */
 
 type Variant = 'dark' | 'light';
@@ -16,23 +16,12 @@ interface LogoProps {
   className?: string;
 }
 
+const BASE = process.env.NEXT_PUBLIC_BASE_PATH ?? '';
+
 export function LogoMark({ variant = 'dark', className }: { variant?: Variant; className?: string }) {
-  const line = variant === 'dark' ? 'var(--ink)' : 'var(--paper)';
-  return (
-    <svg viewBox="0 0 48 48" className={className} aria-hidden="true" focusable="false">
-      <path
-        d="M5 21 24 5l19 16M10 17v24a2 2 0 0 0 2 2h24a2 2 0 0 0 2-2V17"
-        fill="none"
-        stroke={line}
-        strokeWidth="3.2"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-      <circle cx="24" cy="29" r="8.5" fill="var(--accent)" />
-      <circle cx="24" cy="29" r="6" fill="none" stroke="var(--ink)" strokeWidth="1.1" strokeDasharray="1.6 1.4" />
-      <path d="m20.6 29.2 2.4 2.4 4.4-4.6" fill="none" stroke="var(--ink)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-    </svg>
-  );
+  const src = `${BASE}/${variant === 'dark' ? 'logo.svg' : 'logo-light.svg'}`;
+  // eslint-disable-next-line @next/next/no-img-element
+  return <img src={src} alt="" className={className} width={240} height={214} />;
 }
 
 export function Logo({ variant = 'dark', withWordmark = true, className }: LogoProps) {
