@@ -4,9 +4,12 @@
 .hero {
   position: relative;
   padding-block: clamp(2.5rem, 6vw, 5rem) clamp(3rem, 6vw, 5rem);
-  background: var(--paper);
-  color: var(--text);
-  border-block-end: 1px solid var(--line);
+  background:
+    radial-gradient(42rem 30rem at 22% 45%, rgb(217 193 143 / 16%), transparent 65%),
+    radial-gradient(60rem 40rem at 80% 120%, rgb(163 22 29 / 18%), transparent 60%),
+    var(--ink);
+  color: var(--text-on-dark);
+  overflow: hidden;
 }
 
 .grid { display: grid; gap: var(--s-7); align-items: center; }
@@ -30,7 +33,7 @@
   font-size: var(--fs-hero);
   font-weight: 900;
   line-height: 1.02;
-  color: var(--ink);
+  color: var(--paper);
 }
 
 .accent { color: var(--accent); }
@@ -40,14 +43,14 @@
   font-size: clamp(1.2rem, 1.2vw + 0.9rem, 1.6rem);
   font-weight: 600;
   line-height: 1.35;
-  color: var(--ink-3);
+  color: var(--text-on-dark);
 }
 
 .text {
   max-inline-size: 52ch;
   font-size: var(--fs-lead);
   line-height: 1.75;
-  color: var(--text-muted);
+  color: var(--text-on-dark-muted);
 }
 
 .actions { display: flex; flex-wrap: wrap; gap: var(--s-3); }
@@ -59,12 +62,12 @@
   padding: var(--s-4) 0 0;
   margin: 0;
   list-style: none;
-  border-block-start: 1px solid var(--line);
+  border-block-start: 1px solid var(--line-on-dark);
   inline-size: 100%;
 }
 
-.checks li { display: flex; align-items: center; gap: var(--s-2); font-weight: 600; color: var(--ink-2); }
-.checks svg { inline-size: 1.1rem; block-size: 1.1rem; color: var(--gold); flex: none; }
+.checks li { display: flex; align-items: center; gap: var(--s-2); font-weight: 600; color: var(--text-on-dark); }
+.checks svg { inline-size: 1.1rem; block-size: 1.1rem; color: var(--gold-soft); flex: none; }
 
 /* ------------------------------------------------------------ visual */
 
@@ -78,7 +81,6 @@
   margin-inline: auto;
 }
 
-.art { inline-size: 100%; block-size: auto; }
 
 .fee {
   display: grid;
@@ -87,15 +89,15 @@
   gap: 0.15rem var(--s-4);
   inline-size: min(100%, 22rem);
   padding-block: var(--s-3);
-  border-block: 1px solid var(--gold-soft);
-  color: var(--ink);
+  border-block: 1px solid rgb(217 193 143 / 40%);
+  color: var(--text-on-dark);
 }
 .fee span { font-weight: 600; }
 .fee strong { font-family: var(--font-display); font-size: 1.6rem; font-weight: 900; color: var(--accent); }
-.fee small { grid-column: 1 / -1; font-size: 0.8125rem; color: var(--text-muted); }
+.fee small { grid-column: 1 / -1; font-size: 0.8125rem; color: var(--text-on-dark-muted); }
 
 @media (max-width: 59.99rem) { .visual { max-inline-size: 20rem; } }
 @media (max-width: 40rem) {
-  .visual { max-inline-size: 10.5rem; order: -1; }
+  .visual { max-inline-size: 15rem; order: -1; margin-block-end: calc(var(--s-6) * -1); }
   .fee { display: none; }
 }

@@ -2,6 +2,7 @@ import { ORDER_LABEL } from '@/lib/siteConfig';
 import { ButtonLink } from '@/components/ui/Button';
 import { WhatsAppButton } from '@/components/ContactActions';
 import { FEES, TARIFF_YEAR } from '@/content/pricing';
+import { HeroStage } from './HeroStage';
 import styles from './Hero.module.css';
 
 const Check = () => (
@@ -11,13 +12,11 @@ const Check = () => (
   </svg>
 );
 
-const BASE = process.env.NEXT_PUBLIC_BASE_PATH ?? '';
-
 const PLACES = ['בבית', 'בבית החולים', 'בדיור המוגן', 'במשרד'];
 
 export function Hero() {
   return (
-    <section className={styles.hero}>
+    <section className={styles.hero} data-tone="dark">
       <div className="container">
         <div className={styles.grid}>
           <div className={styles.copy}>
@@ -39,7 +38,7 @@ export function Hero() {
               <ButtonLink href="#order" tone="accent" size="lg">
                 {ORDER_LABEL}
               </ButtonLink>
-              <WhatsAppButton tone="outline" size="lg" source="hero" />
+              <WhatsAppButton tone="ghostLight" size="lg" source="hero" />
             </div>
 
             <ul className={styles.checks}>
@@ -53,8 +52,7 @@ export function Hero() {
           </div>
 
           <figure className={styles.visual}>
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={`${BASE}/logo.svg`} alt="" className={styles.art} width={240} height={214} />
+            <HeroStage />
             <figcaption className={styles.fee}>
               <span>אישור חתימה</span>
               <strong>{FEES.signatureFirst} ₪</strong>

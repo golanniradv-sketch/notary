@@ -3,6 +3,7 @@ import { Assistant, Frank_Ruhl_Libre } from 'next/font/google';
 import { Header } from '@/components/Header';
 import { Footer } from '@/components/Footer';
 import { StickyActions } from '@/components/StickyActions';
+import { Motion } from '@/components/Motion';
 import { organizationSchema, websiteSchema, JsonLd } from '@/lib/schema';
 import { SITE_CONFIG } from '@/lib/siteConfig';
 import '@/styles/globals.css';
@@ -76,6 +77,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <main id="main">{children}</main>
         <Footer />
         <StickyActions />
+        <Motion />
       </body>
     </html>
   );

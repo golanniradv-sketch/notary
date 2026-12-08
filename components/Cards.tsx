@@ -23,7 +23,7 @@ interface ServiceCardProps {
 
 export function ServiceCard({ title, text, href, icon, featured, cta = 'קראו עוד' }: ServiceCardProps) {
   return (
-    <Link href={href} className={styles.service} data-featured={featured ? 'true' : 'false'}>
+    <Link href={href} className={styles.service} data-tilt data-featured={featured ? 'true' : 'false'}>
       {icon && <span className={styles.serviceIcon}>{icon}</span>}
       <h3 className={styles.serviceTitle}>{title}</h3>
       <p className={styles.serviceText}>{text}</p>
@@ -34,7 +34,7 @@ export function ServiceCard({ title, text, href, icon, featured, cta = 'קראו
 
 export function ArticleCard({ article }: { article: Article }) {
   return (
-    <Link href={articlePath(article)} className={styles.article} data-plain="true">
+    <Link href={articlePath(article)} className={styles.article} data-plain="true" data-tilt>
       <div className={styles.articleBody}>
         <span className={styles.articleKicker}>{getTopic(article.topic).name}</span>
         <h3 className={styles.articleTitle}>{article.title}</h3>
