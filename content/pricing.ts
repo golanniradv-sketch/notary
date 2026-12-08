@@ -34,6 +34,16 @@ export const FEES = {
   prenup: 446,
   outsideFirstHour: 645,
   outsideExtraHalfHour: 197,
+  /** Certificate written in a foreign language other than English or Arabic. */
+  foreignLanguage: 104,
+  /** Additional certified copies issued at the same sitting. */
+  signatureExtraCopy: 77,
+  copyExtraCopyFirstPage: 27,
+  copyExtraCopyPerPage: 13,
+  translationExtraCopy: 77,
+  willExtraCertificate: 88,
+  affidavitExtraCopy: 77,
+  prenupExtraCertificate: 74,
 } as const;
 
 export const withVat = (n: number): number => Math.round(n * (1 + VAT_RATE) * 100) / 100;
@@ -53,7 +63,19 @@ export const PRICE_ROWS: { label: string; fee: number }[] = [
   { label: 'תעודת חיים', fee: FEES.lifeCertificate },
   { label: 'אישור הסכם ממון', fee: FEES.prenup },
   { label: 'שירות מחוץ למשרד, שעה ראשונה או חלק ממנה', fee: FEES.outsideFirstHour },
-  { label: 'שירות מחוץ למשרד, כל חצי שעה נוספת', fee: FEES.outsideExtraHalfHour },
+  { label: 'שירות מחוץ למשרד, כל חצי שעה נוספת או חלק ממנה', fee: FEES.outsideExtraHalfHour },
+  { label: 'תוספת לאישור בשפה זרה שאינה אנגלית או ערבית', fee: FEES.foreignLanguage },
+];
+
+/** Extra certified copies at the same sitting. Shown as a second table. */
+export const COPY_ROWS: { label: string; fee: number }[] = [
+  { label: 'אישור חתימה, כל עותק מאושר נוסף', fee: FEES.signatureExtraCopy },
+  { label: 'אישור העתק, עותק נוסף – עמוד ראשון', fee: FEES.copyExtraCopyFirstPage },
+  { label: 'אישור העתק, עותק נוסף – כל עמוד נוסף', fee: FEES.copyExtraCopyPerPage },
+  { label: 'אישור תרגום, כל עותק מאושר נוסף', fee: FEES.translationExtraCopy },
+  { label: 'צוואה, אישור נוסף לאותה צוואה', fee: FEES.willExtraCertificate },
+  { label: 'תצהיר, אישור נוסף לאותו תצהיר', fee: FEES.affidavitExtraCopy },
+  { label: 'הסכם ממון, אימות נוסף של אותו הסכם', fee: FEES.prenupExtraCertificate },
 ];
 
 /* ------------------------------------------------------------ calculator */
@@ -96,7 +118,10 @@ export function actFee(service: CalcService, qty: number): number {
   }
 }
 
-/** Out-of-office fee for a visit of the given length in minutes. */
+/**
+ * Out-of-office fee. Time runs from leaving the office until returning,
+ * travel included; travel expenses are charged on top and are not modelled.
+ */
 export function outsideFee(minutes: number): number {
   if (minutes <= 0) return 0;
   const extraHalfHours = Math.max(0, Math.ceil((minutes - 60) / 30));
@@ -117,8 +142,10 @@ export function estimate(opts: {
   qty: number;
   afterHours: boolean;
   outsideMinutes: number;
+  /** Certificate in a foreign language other than English or Arabic. */
+  foreignLanguage?: boolean;
 }): Estimate {
-  const act = actFee(opts.service, opts.qty);
+  const act = actFee(opts.service, opts.qty) + (opts.foreignLanguage ? FEES.foreignLanguage : 0);
   // The surcharge applies to the act's fee, not to the out-of-office fee.
   const surcharge = opts.afterHours ? act * AFTER_HOURS_SURCHARGE : 0;
   const outside = outsideFee(opts.outsideMinutes);

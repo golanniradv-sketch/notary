@@ -11,7 +11,7 @@ const ils = (n: number) =>
   `${n.toLocaleString('he-IL', { minimumFractionDigits: Number.isInteger(n) ? 0 : 2, maximumFractionDigits: 2 })} ₪`;
 
 const DURATIONS = [
-  { minutes: 0, label: 'במשרד (ללא הגעה)' },
+  { minutes: 0, label: 'במשרד (ללא יציאה)' },
   { minutes: 60, label: 'עד שעה' },
   { minutes: 90, label: 'עד שעה וחצי' },
   { minutes: 120, label: 'עד שעתיים' },
@@ -28,17 +28,18 @@ export function Calculator() {
   const [qty, setQty] = useState(1);
   const [minutes, setMinutes] = useState(60);
   const [afterHours, setAfterHours] = useState(false);
+  const [foreign, setForeign] = useState(false);
 
   const meta = CALC_SERVICES.find((s) => s.id === service) ?? CALC_SERVICES[0]!;
   const safeQty = Math.min(Math.max(1, Math.floor(qty) || 1), meta.max);
   const result = useMemo(
-    () => estimate({ service, qty: safeQty, afterHours, outsideMinutes: minutes }),
-    [service, safeQty, afterHours, minutes],
+    () => estimate({ service, qty: safeQty, afterHours, outsideMinutes: minutes, foreignLanguage: foreign }),
+    [service, safeQty, afterHours, minutes, foreign],
   );
 
   const summary = `${meta.label}, ${meta.unit}: ${safeQty}, ${
     DURATIONS.find((d) => d.minutes === minutes)?.label ?? ''
-  }${afterHours ? ', מחוץ לשעות' : ''}`;
+  }${afterHours ? ', מחוץ לשעות' : ''}${foreign ? ', בשפה זרה' : ''}`;
   const message = `שלום, חישבתי באתר: ${summary}. סכום משוער ${ils(result.total)} כולל מע"מ. אשמח לתאם.`;
 
   return (
@@ -61,7 +62,7 @@ export function Calculator() {
         </div>
 
         <div className={styles.field}>
-          <label htmlFor="calc-place">מקום ומשך הביקור</label>
+          <label htmlFor="calc-place">משך היציאה (מהמשרד ועד החזרה, כולל נסיעה)</label>
           <select id="calc-place" value={minutes} onChange={(e) => setMinutes(Number(e.target.value))}>
             {DURATIONS.map((d) => (
               <option key={d.minutes} value={d.minutes}>{d.label}</option>
@@ -80,6 +81,11 @@ export function Calculator() {
             ערב, לילה או יום מנוחה
           </label>
         </fieldset>
+
+        <label className={styles.radio}>
+          <input type="checkbox" checked={foreign} onChange={(e) => setForeign(e.target.checked)} />
+          האישור בשפה זרה שאינה אנגלית או ערבית (תוספת 104 ₪)
+        </label>
       </form>
 
       <section className={styles.result} aria-live="polite" aria-labelledby="calc-result">
@@ -87,7 +93,7 @@ export function Calculator() {
         <span className={styles.total}>{ils(result.total)}</span>
         <span className={styles.totalNote}>כולל מע&quot;מ</span>
         <dl className={styles.lines}>
-          <div><dt>שכר הפעולה</dt><dd>{ils(result.act)}</dd></div>
+          <div><dt>שכר הפעולה{foreign ? ' (כולל תוספת שפה)' : ''}</dt><dd>{ils(result.act)}</dd></div>
           {result.surcharge > 0 && <div><dt>תוספת 50% מחוץ לשעות</dt><dd>{ils(result.surcharge)}</dd></div>}
           {result.outside > 0 && <div><dt>שירות מחוץ למשרד</dt><dd>{ils(result.outside)}</dd></div>}
           <div><dt>מע&quot;מ</dt><dd>{ils(result.vat)}</dd></div>
@@ -98,7 +104,7 @@ export function Calculator() {
           הזמינו בסכום הזה
         </a>
         <p className={styles.fine}>
-          הערכה לפי תעריף {TARIFF_YEAR}, לפני תוספת שפה נוספת בתרגום ולפני אגרות חיצוניות (כמו אפוסטיל).
+          הערכה לפי תעריף {TARIFF_YEAR}, לפני הוצאות נסיעה, עותקים נוספים ואגרות חיצוניות (כמו אפוסטיל).
           המחיר הסופי יימסר לכם לפני ההגעה.
         </p>
       </section>

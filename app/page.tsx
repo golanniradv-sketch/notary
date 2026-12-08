@@ -180,10 +180,10 @@ export default function HomePage() {
           <div className={styles.priceCard}>
             <span className="eyebrow">דוגמה לחישוב</span>
             <div className={styles.priceRow}><span>אישור חתימה, חותם אחד</span><span>{FEES.signatureFirst} ₪</span></div>
-            <div className={styles.priceRow}><span>שירות מחוץ למשרד, עד שעה</span><span>{FEES.outsideFirstHour} ₪</span></div>
+            <div className={styles.priceRow}><span>שירות מחוץ למשרד, יציאה של עד שעה</span><span>{FEES.outsideFirstHour} ₪</span></div>
             <div className={styles.priceRow}><span>מע&quot;מ</span><span>{(withVat(example) - example).toFixed(2)} ₪</span></div>
             <div className={styles.priceTotal}><span>סה&quot;כ</span><strong>{withVat(example).toFixed(2)} ₪</strong></div>
-            <span className={styles.priceCaption}>בשעות היום, בבית. תעריף {TARIFF_YEAR}.</span>
+            <span className={styles.priceCaption}>בשעות היום, בבית, לפני הוצאות נסיעה. תעריף {TARIFF_YEAR}.</span>
           </div>
         </div>
       </Section>

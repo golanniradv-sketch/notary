@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { FEES, PRICE_ROWS, TARIFF_SOURCE, TARIFF_YEAR, VAT_RATE, withVat } from '@/content/pricing';
+import { COPY_ROWS, FEES, PRICE_ROWS, TARIFF_SOURCE, TARIFF_YEAR, VAT_RATE, withVat } from '@/content/pricing';
 import { breadcrumbSchema, JsonLd, webPageSchema } from '@/lib/schema';
 import { PageHero } from '@/components/PageHero';
 import { CTASection } from '@/components/CTASection';
@@ -29,7 +29,7 @@ export function PricingPage() {
       <PageHero
         eyebrow={`מחירון ${TARIFF_YEAR}`}
         title={`מחירון נוטריון ${TARIFF_YEAR} – מחיר שקוף, לפי החוק`}
-        lead="אצלנו אין הפתעות. המחיר שתשלמו הוא המחיר שקבע משרד המשפטים לכל הנוטריונים בארץ. לפני ההגעה תקבלו פירוט מלא: שכר השירות, שכר ההגעה ומע&quot;מ."
+        lead="אצלנו אין הפתעות. המחיר שתשלמו הוא המחיר שקבע משרד המשפטים לכל הנוטריונים בארץ. לפני ההגעה תקבלו פירוט מלא: שכר השירות, שכר היציאה מהמשרד, הוצאות הנסיעה ומע&quot;מ."
       />
       <div className="container">
         <Breadcrumbs crumbs={crumbs} />
@@ -66,17 +66,38 @@ export function PricingPage() {
                 </tbody>
               </table>
             </div>
+            <div className={styles.tableWrap} style={{ marginBlockStart: 'var(--s-5)' }}>
+              <table className={styles.table}>
+                <caption>עותקים ואישורים נוספים באותו מעמד</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">שירות</th>
+                    <th scope="col">לפני מע&quot;מ</th>
+                    <th scope="col">כולל מע&quot;מ</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {COPY_ROWS.map((r) => (
+                    <tr key={r.label}>
+                      <th scope="row" style={{ fontWeight: 600 }}>{r.label}</th>
+                      <td>{ils(r.fee)} ₪</td>
+                      <td>{ils(withVat(r.fee))} ₪</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
           </div>
 
           <aside style={{ display: 'grid', gap: 'var(--s-5)' }}>
             <div className={`${styles.card} ${styles.cardDark}`}>
               <h2>דוגמה לחישוב</h2>
-              <p>אישור חתימה לחותם אחד בבית, בשעות היום, ביקור של עד שעה:</p>
+              <p>אישור חתימה לחותם אחד בבית, בשעות היום, יציאה של עד שעה (כולל הנסיעה):</p>
               <p>
                 {FEES.signatureFirst} + {FEES.outsideFirstHour} = {ils(example)} ₪ לפני מע&quot;מ
               </p>
               <span className={styles.big}>{ils(withVat(example))} ₪</span>
-              <p>כולל מע&quot;מ</p>
+              <p>כולל מע&quot;מ, לפני הוצאות נסיעה</p>
               <ButtonLink href="/pricing/calculator/" tone="accent">
                 לחישוב המקרה שלכם
               </ButtonLink>
@@ -103,8 +124,12 @@ export function PricingPage() {
               עולה ב-50%. התוספת לא חלה על שכר השירות מחוץ למשרד.
             </li>
             <li>
-              <strong>שפה נוספת:</strong> אישור תרגום בשפה שאינה עברית, אנגלית או ערבית כולל תוספת קבועה
-              לפי התקנות.
+              <strong>שירות מחוץ למשרד:</strong> הזמן נספר מהרגע שהנוטריון יוצא מהמשרד ועד שהוא חוזר, כולל
+              הנסיעה. הוצאות הנסיעה משולמות בנוסף, וכשכמה אנשים מקבלים שירות באותו ביקור הן מתחלקות ביניהם.
+            </li>
+            <li>
+              <strong>שפה זרה:</strong> אישור נוטריוני שנערך בשפה זרה שאינה אנגלית או ערבית כולל תוספת של{' '}
+              {FEES.foreignLanguage} ₪.
             </li>
             <li>
               <strong>אפוסטיל:</strong> אגרת בית המשפט משולמת בנפרד. אם אנחנו מטפלים בהנפקה עבורכם, שכר
@@ -116,6 +141,10 @@ export function PricingPage() {
             </li>
             <li>
               <strong>כמה מסמכים או חותמים בביקור אחד:</strong> שכר השירות מחוץ למשרד משולם פעם אחת לביקור.
+            </li>
+            <li>
+              <strong>פעולה אחרת:</strong> לפעולה נוטריונית שאין לה שכר קבוע בתקנות, השכר נקבע לפי הכללים
+              שבתקנות, ונמסר לכם מראש.
             </li>
           </ul>
         </div>
