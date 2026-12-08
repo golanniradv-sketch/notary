@@ -4,7 +4,7 @@
 # The contact API cannot be part of a static export, so it is moved aside for
 # the build and always restored afterwards.
 set -euo pipefail
-BASE="${1:-/notary}"
+BASE="${1-/notary}"
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$ROOT"
 STASH="$(mktemp -d)"
