@@ -47,7 +47,7 @@ export const SITE_CONFIG = {
    * Public mailbox. Every email button on the site uses it, and contact-form
    * submissions are delivered to it. Set to null to switch email CTAs off.
    */
-  email: 'israelnotaryexpress@gmail.com' as string | null, // TODO: confirm before launch
+  email: 'israelnotaryexpress@gmail.com' as string | null, // confirmed by owner
 
   /** Analytics ids. Leave null until the real properties exist. */
   analytics: {
