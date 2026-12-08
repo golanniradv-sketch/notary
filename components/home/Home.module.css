@@ -1,0 +1,117 @@
+/* ----------------------------------------------------------- trust bar */
+
+.trustBar {
+  background: var(--paper);
+  border-block-end: 1px solid var(--line);
+}
+
+.trustGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--s-4) var(--s-5);
+  padding-block: var(--s-6);
+}
+@media (min-width: 62rem) { .trustGrid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+
+.trustItem { display: flex; align-items: center; gap: var(--s-3); }
+
+.trustIcon {
+  flex: none;
+  inline-size: 2.75rem;
+  block-size: 2.75rem;
+  padding: 0.55rem;
+  background: var(--teal-soft);
+  border-radius: 50%;
+  color: var(--teal);
+}
+
+.trustText { display: grid; line-height: 1.35; font-size: 0.9375rem; }
+.trustText strong { color: var(--ink); }
+.trustText span { color: var(--text-muted); font-size: 0.875rem; }
+
+/* --------------------------------------------------------------- split */
+
+.split { display: grid; gap: var(--s-7); align-items: center; }
+@media (min-width: 62rem) { .split { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--s-9); } }
+
+.splitBody { display: grid; gap: var(--s-4); justify-items: start; }
+.splitTitle { font-size: var(--fs-h2); }
+.splitText { color: var(--text-muted); font-size: var(--fs-lead); line-height: 1.75; max-inline-size: 56ch; }
+.splitActions { display: flex; flex-wrap: wrap; gap: var(--s-3); }
+
+/* --------------------------------------------------------------- places */
+
+.places { display: grid; gap: var(--s-3); padding: 0; margin: 0; list-style: none; }
+@media (min-width: 34rem) { .places { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+.place {
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+  padding: var(--s-4) var(--s-5);
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  font-weight: 700;
+}
+.place svg { flex: none; inline-size: 1.75rem; block-size: 1.75rem; color: var(--teal); }
+.place small { display: block; color: var(--text-muted); font-weight: 400; font-size: 0.8125rem; }
+
+.areaNote {
+  margin-block-start: var(--s-4);
+  color: var(--text-muted);
+  font-size: 0.9375rem;
+}
+.areaNote a { color: var(--accent-dim); font-weight: 700; }
+
+/* ---------------------------------------------------------------- more */
+
+.more { display: flex; justify-content: center; margin-block-start: var(--s-7); }
+
+/* --------------------------------------------------------------- price */
+
+.priceCard {
+  display: grid;
+  gap: var(--s-3);
+  padding: var(--s-7);
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  box-shadow: var(--shadow-md);
+}
+
+.priceRow { display: flex; justify-content: space-between; gap: var(--s-4); color: var(--text-muted); }
+.priceRow span:last-child { color: var(--text); font-weight: 700; font-variant-numeric: tabular-nums; }
+
+.priceTotal {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--s-4);
+  padding-block-start: var(--s-3);
+  border-block-start: 2px solid var(--ink);
+  font-weight: 800;
+}
+.priceTotal strong { font-family: var(--font-display); font-size: var(--fs-h3); color: var(--accent-dim); }
+.priceCaption { color: var(--text-faint); font-size: 0.8125rem; }
+
+/* ----------------------------------------------------------------- faq */
+
+.faqGrid { display: grid; gap: var(--s-7); align-items: start; }
+@media (min-width: 62rem) { .faqGrid { grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); } }
+
+.faqAside {
+  display: grid;
+  gap: var(--s-4);
+  padding: var(--s-6);
+  background: var(--ink);
+  border-radius: var(--r-lg);
+  color: var(--text-on-dark);
+}
+.faqAside h3 { font-size: var(--fs-h3); color: var(--paper); }
+.faqAside p { color: var(--text-on-dark-muted); line-height: 1.65; }
+.faqAside a.link { color: var(--accent); font-weight: 700; }
+
+@media (max-width: 30rem) {
+  .trustGrid { grid-template-columns: 1fr; gap: var(--s-3); padding-block: var(--s-5); }
+}

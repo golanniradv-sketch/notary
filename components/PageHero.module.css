@@ -1,0 +1,32 @@
+/* Compact banner for hubs and inner pages: deep teal with a soft glow. */
+
+.hero {
+  position: relative;
+  display: grid;
+  align-items: center;
+  min-block-size: 15rem;
+  padding-block: var(--s-9);
+  background:
+    radial-gradient(60rem 26rem at 10% 120%, rgb(31 122 122 / 55%), transparent 60%),
+    radial-gradient(30rem 18rem at 95% -20%, rgb(240 138 93 / 22%), transparent 70%),
+    var(--ink);
+  color: var(--text-on-dark);
+  overflow: hidden;
+}
+
+.inner { display: grid; gap: var(--s-3); max-inline-size: 60ch; }
+
+.eyebrow {
+  color: var(--accent);
+  font-size: var(--fs-eyebrow);
+  font-weight: 800;
+  letter-spacing: 0.06em;
+}
+
+.title { font-size: var(--fs-h1); color: var(--paper); }
+
+.lead {
+  font-size: var(--fs-lead);
+  line-height: 1.7;
+  color: var(--text-on-dark-muted);
+}
