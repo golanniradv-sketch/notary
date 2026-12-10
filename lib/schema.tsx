@@ -32,6 +32,14 @@ export function organizationSchema(): object {
     description: SITE_CONFIG.description,
     telephone: `+${SITE_CONFIG.whatsapp}`,
     priceRange: '₪₪',
+    openingHoursSpecification: [
+      {
+        '@type': 'OpeningHoursSpecification',
+        dayOfWeek: ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
+        opens: '00:00',
+        closes: '23:59',
+      },
+    ],
     areaServed: CITIES.map((c) => ({ '@type': 'City', name: c.name })),
     contactPoint: [
       {

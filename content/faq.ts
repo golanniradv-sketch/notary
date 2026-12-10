@@ -1,5 +1,5 @@
 import type { FaqGroup } from '@/lib/content';
-import { SITE_CONFIG } from '@/lib/siteConfig';
+import { SITE_CONFIG, filled } from '@/lib/siteConfig';
 
 export const FAQ_GROUPS: FaqGroup[] = [
   {
@@ -18,7 +18,7 @@ export const FAQ_GROUPS: FaqGroup[] = [
       },
       {
         q: 'אתם מגיעים בערב ובשבת?',
-        a: 'בערבים ובשישי כן, בתיאום. מחוץ לשעות 08:00–19:00 ובימי מנוחה התעריף הקבוע עולה ב-50%, לפי התקנות.',
+        a: 'כן. אנחנו זמינים בכל יום, מראשון עד שבת, 24 שעות ביממה. מחוץ לשעות 08:00–19:00 ובימי מנוחה התעריף הקבוע עולה ב-50%, לפי התקנות.',
         link: { label: 'למחירון', href: '/pricing/' },
       },
       {
@@ -43,7 +43,9 @@ export const FAQ_GROUPS: FaqGroup[] = [
       },
       {
         q: 'האם אפשר לשלם באשראי או בביט?',
-        a: `אמצעי התשלום: ${SITE_CONFIG.paymentMethods}.`,
+        a: filled(SITE_CONFIG.paymentMethods)
+          ? `אמצעי התשלום: ${SITE_CONFIG.paymentMethods}.`
+          : 'את אמצעי התשלום מסכמים מראש בשיחה, יחד עם המחיר המלא.',
       },
     ],
   },

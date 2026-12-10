@@ -64,29 +64,29 @@ export function ContactForm({ services, defaultService }: ContactFormProps) {
     setStatus('submitting');
     track('form_submit');
 
-    try {
-      const res = await fetch(`${process.env.NEXT_PUBLIC_BASE_PATH ?? ''}/api/contact`, {
-        method: 'POST',
-        headers: { 'content-type': 'application/json' },
-        body: JSON.stringify(submission),
-      });
-      // A static preview (e.g. GitHub Pages) has no API: say so honestly.
-      if (res.status === 404 || res.status === 405) {
-        setStatus('not_configured');
-        return;
-      }
-      const body = (await res.json()) as { status: Status };
-      setStatus(body.status === 'sent' ? 'sent' : body.status === 'not_configured' ? 'not_configured' : 'error');
-    } catch {
-      setStatus('error');
-    }
+    // The live site is static (no server), so the details go out as a
+    // prefilled WhatsApp message that the visitor only has to send.
+    const lines = [
+      'שלום, אשמח לתאם נוטריון עד הבית.',
+      `שם: ${submission.name}`,
+      `טלפון: ${submission.phone}`,
+      submission.email && `אימייל: ${submission.email}`,
+      `שירות: ${submission.subject}`,
+      submission.signers && `מספר חותמים: ${submission.signers}`,
+      submission.location && `מקום: ${submission.location}`,
+      submission.city && `עיר: ${submission.city}`,
+      submission.preferredDate && `מועד מועדף: ${submission.preferredDate}`,
+      submission.message && `הערות: ${submission.message}`,
+    ].filter(Boolean);
+    window.open(whatsappUrl(lines.join('\n')), '_blank', 'noopener');
+    setStatus('sent');
   }
 
   if (status === 'sent') {
     return (
       <div className={styles.result} role="status">
-        <h2 className={styles.resultTitle}>הפנייה נשלחה</h2>
-        <p>קיבלנו את הפרטים ונחזור אליכם בהקדם. אפשר כבר עכשיו לשלוח לנו בוואטסאפ צילום של המסמך.</p>
+        <h2 className={styles.resultTitle}>נשאר רק ללחוץ "שליחה" בוואטסאפ</h2>
+        <p>פתחנו לכם וואטסאפ עם כל הפרטים. לחצו שליחה, ונחזור אליכם בהקדם. אפשר לצרף צילום של המסמך. אם הוואטסאפ לא נפתח, לחצו על הכפתור, או התקשרו ל-{SITE_CONFIG.phone}.</p>
         <WhatsAppButton source="contact-success" />
       </div>
     );

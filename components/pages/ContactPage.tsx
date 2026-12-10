@@ -5,7 +5,7 @@ import { Section } from '@/components/ui/Section';
 import { Breadcrumbs } from '@/components/article/parts';
 import { WhatsAppButton, CallButton, PhoneLink } from '@/components/ContactActions';
 import { breadcrumbSchema, JsonLd, webPageSchema } from '@/lib/schema';
-import { SITE_CONFIG, mailtoUrl } from '@/lib/siteConfig';
+import { SITE_CONFIG, filled, mailtoUrl } from '@/lib/siteConfig';
 import styles from './ContactPage.module.css';
 
 const PLACES = [
@@ -33,7 +33,7 @@ export function ContactPage() {
       <PageHero
         eyebrow="צור קשר"
         title="הזמינו נוטריון עד הבית"
-        lead={`מלאו את הפרטים ונחזור אליכם תוך ${SITE_CONFIG.callbackMinutes} דקות בשעות הפעילות. אפשר גם להתקשר או לשלוח וואטסאפ עם צילום המסמך.`}
+        lead={'מלאו את הפרטים ונחזור אליכם בהקדם, בכל יום ובכל שעה. אפשר גם להתקשר או לשלוח וואטסאפ עם צילום המסמך.'}
       />
 
       <div className="container">
@@ -68,10 +68,12 @@ export function ContactPage() {
                   <span>שעות פעילות</span>
                   <span className={styles.value}>{SITE_CONFIG.hours}</span>
                 </li>
-                <li>
-                  <span>כתובת המשרד</span>
-                  <span className={styles.value}>{SITE_CONFIG.officeAddress}</span>
-                </li>
+                {filled(SITE_CONFIG.officeAddress) && (
+                  <li>
+                    <span>כתובת המשרד</span>
+                    <span className={styles.value}>{SITE_CONFIG.officeAddress}</span>
+                  </li>
+                )}
               </ul>
               <div className={styles.actions}>
                 <CallButton tone="accent" block source="contact-page" />

@@ -27,7 +27,7 @@ const TRUST: { title: string; text: string; icon: IconName }[] = [
   { title: 'נוטריון מוסמך', text: 'מטעם משרד המשפטים', icon: 'apostille' },
   { title: 'הגעה עד הבית', text: 'גם באותו יום, לפי זמינות', icon: 'home' },
   { title: `מחיר לפי תעריף ${TARIFF_YEAR}`, text: 'של משרד המשפטים, ידוע מראש', icon: 'signature' },
-  { title: 'שירות בכמה שפות', text: SITE_CONFIG.notary.languages, icon: 'translate' },
+  { title: 'זמינים 24/7', text: 'כל יום, מראשון עד שבת', icon: 'clock' },
 ];
 
 const HOME_SERVICES = [

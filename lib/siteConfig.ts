@@ -35,7 +35,8 @@ export const SITE_CONFIG = {
   serviceArea: 'גוש דן, השרון והשפלה',
   /** How quickly the office calls back, shown next to forms. */
   callbackMinutes: '[X]',
-  hours: '[להשלים: לדוגמה א׳–ה׳ 08:00–20:00, ו׳ 08:00–13:00]',
+  /** Confirmed by owner 2026-12-10: every day, around the clock. */
+  hours: 'א׳–ש׳, 24 שעות ביממה (24/7)',
   officeAddress: '[להשלים: כתובת המשרד]',
   paymentMethods: '[להשלים: לדוגמה מזומן, העברה בנקאית, אשראי, ביט]',
 
@@ -70,7 +71,7 @@ export const SITE_CONFIG = {
 } as const;
 
 export const WHATSAPP_LABEL = 'שלחו הודעה בוואטסאפ';
-export const CALL_LABEL = 'התקשרו עכשיו';
+export const CALL_LABEL = `התקשרו: ${SITE_CONFIG.phone}`;
 export const ORDER_LABEL = 'הזמינו נוטריון עכשיו';
 export const EMAIL_LABEL = 'פנייה באימייל';
 export const EMAIL_DISABLED_NOTE = 'שירות הפנייה באימייל יופעל בקרוב';
@@ -100,3 +101,7 @@ export function whatsappMessageFor(topic?: string): string {
   if (!topic) return DEFAULT_WHATSAPP_MESSAGE;
   return `שלום, הגעתי מהאתר (${topic}). אשמח לתאם הגעה של נוטריון.`;
 }
+
+/** A config value still holding a "[...]" placeholder is treated as not set and hidden. */
+export const filled = (v: string | null | undefined): string | null =>
+  v && !v.trim().startsWith('[') ? v : null;

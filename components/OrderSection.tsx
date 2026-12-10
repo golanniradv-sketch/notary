@@ -17,7 +17,7 @@ export function OrderSection({ defaultService, source, title = 'צריכים נ�
 
   return (
     <Section id="order" eyebrow="הזמנת נוטריון" title={title}
-      lead={`השאירו פרטים ונחזור אליכם תוך ${SITE_CONFIG.callbackMinutes} דקות בשעות הפעילות.`}>
+      lead={'השאירו פרטים ונחזור אליכם בהקדם. אנחנו זמינים בכל יום, 24 שעות ביממה.'}>
       <div className={styles.layout}>
         <div className={styles.formCard}>
           <ContactForm services={services} defaultService={defaultService} />

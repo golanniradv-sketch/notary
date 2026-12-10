@@ -4,7 +4,7 @@ import { Logo } from '@/components/Logo';
 import { CallButton, PhoneLink, WhatsAppButton } from '@/components/ContactActions';
 import { getFooterColumns, LEGAL_LINKS } from '@/lib/navigation';
 import { TARIFF_SOURCE, TARIFF_YEAR } from '@/content/pricing';
-import { SITE_CONFIG, mailtoUrl } from '@/lib/siteConfig';
+import { SITE_CONFIG, filled, mailtoUrl } from '@/lib/siteConfig';
 import styles from './Footer.module.css';
 
 export function Footer() {
@@ -19,7 +19,9 @@ export function Footer() {
             <Logo variant="light" />
             <p className={styles.brandText}>{SITE_CONFIG.description}</p>
             <p className={styles.brandNote}>
-              נוטריון מוסמך, רישיון מס׳ {SITE_CONFIG.notary.licenseNumber}
+              {filled(SITE_CONFIG.notary.licenseNumber)
+                ? `נוטריון מוסמך, רישיון מס׳ ${SITE_CONFIG.notary.licenseNumber}`
+                : 'נוטריון מוסמך מטעם משרד המשפטים'}
             </p>
           </div>
 
