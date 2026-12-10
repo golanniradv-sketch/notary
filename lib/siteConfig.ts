@@ -26,7 +26,7 @@ export const SITE_CONFIG = {
   notary: {
     licenseNumber: '[מספר רישיון נוטריון]',
     since: '[שנה]',
-    languages: '[עברית, אנגלית, שפה נוספת]',
+    languages: 'עברית ואנגלית',
     /** Whether the notary completed the Administrator General's LPA training. */
     lpaTrained: '[מוסמך לערוך ייפוי כוח מתמשך – לאשר או למחוק]',
   },
@@ -38,7 +38,7 @@ export const SITE_CONFIG = {
   /** Confirmed by owner 2026-12-10: every day, around the clock. */
   hours: 'א׳–ש׳, 24 שעות ביממה (24/7)',
   officeAddress: '[להשלים: כתובת המשרד]',
-  paymentMethods: '[להשלים: לדוגמה מזומן, העברה בנקאית, אשראי, ביט]',
+  paymentMethods: 'כל אמצעי התשלום: מזומן, כרטיס אשראי, העברה בנקאית ואפליקציות תשלום',
 
   /** Display form, used in every visible label. Confirmed by owner. */
   phone: '055-2625128',

@@ -12,6 +12,7 @@ import type { ReactNode } from 'react';
  * over "ייפוי כוח".
  */
 const TARGETS: { href: string; phrases: string[] }[] = [
+  { href: '/who-we-serve/airport/', phrases: ['נמל התעופה בן גוריון', 'נמל התעופה', 'שדה התעופה', 'נתב"ג', 'נתבג'] },
   { href: '/knowledge/urgent/minor-travel-consent-home/', phrases: ['אישור יציאה לקטין', 'יציאת קטין'] },
   { href: '/knowledge/urgent/irrevocable-poa-tonight/', phrases: ['ייפוי כוח בלתי חוזר'] },
   { href: '/knowledge/urgent/revoke-power-of-attorney/', phrases: ['ביטול ייפוי כוח'] },

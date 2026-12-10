@@ -48,7 +48,7 @@ export function getPrimaryNav(): NavItem[] {
       ],
       feature: {
         title: 'צריכים נוטריון היום?',
-        text: 'הגעה באותו יום לפי זמינות, כולל ערבים ושישי.',
+        text: 'זמינים מראשון עד שבת, 24 שעות ביממה.',
         href: '/who-we-serve/urgent/',
       },
     },
