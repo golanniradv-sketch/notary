@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import { CITIES, cityPath, getCity, type City } from '@/content/cities';
 import { FEES } from '@/content/pricing';
-import { getService, servicePath } from '@/lib/content';
+import { articlePath, getArticlesByTopic, getService, servicePath } from '@/lib/content';
 import { LinkBudget, linkify } from '@/lib/internalLinks';
 import { whatsappMessageFor } from '@/lib/siteConfig';
 import { breadcrumbSchema, faqSchema, JsonLd, webPageSchema } from '@/lib/schema';
@@ -58,6 +58,11 @@ export function CityPage({ city }: { city: City }) {
   const links = new LinkBudget(path);
   const faq = cityFaq(city);
   const neighbours = city.neighbours.map(getCity).filter((c): c is City => Boolean(c));
+  const urgentAll = getArticlesByTopic('urgent');
+  const urgent = [
+    ...urgentAll.filter((a) => a.cities?.includes(city.slug)),
+    ...urgentAll.filter((a) => !a.cities?.includes(city.slug)),
+  ].slice(0, 6);
   const others = CITIES.filter((c) => c.slug !== city.slug && !city.neighbours.includes(c.slug));
 
   return (
@@ -113,6 +118,17 @@ export function CityPage({ city }: { city: City }) {
               icon={<Icon name={s.icon} />} cta="לפרטים" />
           ))}
         </CardGrid>
+      </Section>
+
+      <Section eyebrow={`מצבים דחופים ${city.inCity}`} title="כשצריך נוטריון עוד היום">
+        <ul className={styles.chips}>
+          {urgent.map((a) => (
+            <li key={a.slug}><Link href={articlePath(a)}>{a.keyword}</Link></li>
+          ))}
+        </ul>
+        <p style={{ marginBlockStart: 'var(--s-5)' }}>
+          <Link href="/knowledge/urgent/">לכל המדריכים למצבים דחופים</Link>
+        </p>
       </Section>
 
       <Section>

@@ -2,7 +2,7 @@ import Link from 'next/link';
 import { articlePath, getArticle, getService, getTopic, servicePath, type Article } from '@/lib/content';
 import { LinkBudget } from '@/lib/internalLinks';
 import { whatsappMessageFor } from '@/lib/siteConfig';
-import { articleSchema, breadcrumbSchema, JsonLd, webPageSchema } from '@/lib/schema';
+import { articleSchema, breadcrumbSchema, faqSchema, JsonLd, webPageSchema } from '@/lib/schema';
 import { ArticleCard, CardGrid } from '@/components/Cards';
 import { CTASection } from '@/components/CTASection';
 import { CallButton, WhatsAppButton } from '@/components/ContactActions';
@@ -11,7 +11,9 @@ import {
   ArticleSection,
   articleStyles as s,
   Breadcrumbs,
+  FaqList,
   LegalDisclaimer,
+  plainText,
   UpdatedOn,
 } from '@/components/article/parts';
 
@@ -36,6 +38,9 @@ export function ArticlePage({ article }: { article: Article }) {
           webPageSchema({ title: article.seoTitle, description: article.description, path }),
           articleSchema(article),
           breadcrumbSchema(crumbs),
+          ...(article.faq?.length
+            ? [faqSchema(article.faq.map((f) => ({ q: f.q, a: plainText(f.a) })))]
+            : []),
         ]}
       />
 
@@ -56,6 +61,8 @@ export function ArticlePage({ article }: { article: Article }) {
               {article.sections.map((section, i) => (
                 <ArticleSection key={`${section.heading ?? ''}-${i}`} section={section} links={links} />
               ))}
+
+              {article.faq?.length ? <FaqList items={article.faq} links={links} /> : null}
 
               <section className={s.cta}>
                 <h2 className={s.sectionHeading}>{service.name} – אנחנו מגיעים אליכם</h2>

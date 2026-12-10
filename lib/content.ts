@@ -14,7 +14,10 @@ import { FAQ_GROUPS } from '@/content/faq';
 export type Block =
   | { type: 'p'; text: string; lead?: string }
   | { type: 'ul'; items: string[] }
-  | { type: 'ol'; items: string[] };
+  | { type: 'ol'; items: string[] }
+  | { type: 'h3'; text: string }
+  /** align: per column, 'end' for numbers. Cells may hold [label](href) links. */
+  | { type: 'table'; head: string[]; rows: string[][]; align?: ('start' | 'end')[] };
 
 export interface ContentSection {
   heading?: string;
@@ -80,6 +83,10 @@ export interface Article {
   sections: ContentSection[];
   service: string;
   related: string[];
+  /** Visible questions and answers, also emitted as FAQPage structured data. */
+  faq?: QA[];
+  /** City slugs this guide is written for; listed on those city pages. */
+  cities?: string[];
 }
 
 export interface FaqGroup {

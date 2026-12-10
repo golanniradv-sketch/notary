@@ -365,3 +365,43 @@
 .body li a:not([class]):hover {
   text-decoration-thickness: 2px;
 }
+
+/* --------------------------------------------------- guides: h3 and tables */
+
+.subHeading {
+  margin-block: var(--s-6) var(--s-3);
+  font-size: 1.15rem;
+}
+
+.tableWrap {
+  margin-block: var(--s-5);
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+}
+
+.table {
+  inline-size: 100%;
+  min-inline-size: 32rem;
+  border-collapse: collapse;
+  font-size: 0.9375rem;
+  line-height: 1.6;
+}
+
+.table th,
+.table td {
+  padding: var(--s-3) var(--s-4);
+  text-align: start;
+  vertical-align: top;
+  border-block-end: 1px solid var(--line);
+}
+
+.table th {
+  background: var(--sand);
+  font-weight: 700;
+  color: var(--text);
+}
+
+.table td { color: var(--text-muted); }
+.table tr:last-child td { border-block-end: 0; }
+.table [data-align='end'] { text-align: end; white-space: nowrap; }

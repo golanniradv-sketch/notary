@@ -1,6 +1,13 @@
 import type { Article, Topic } from '@/lib/content';
+import { SEO_ARTICLES } from '@/content/seoArticles';
+import { URGENT_ARTICLES } from '@/content/urgentArticles';
 
 export const TOPICS: Topic[] = [
+  {
+    slug: 'urgent',
+    name: 'נוטריון דחוף: טיסה, בית חולים ומסמכים לחו"ל',
+    blurb: 'ילד שטס מחר, ניתוח קרוב, עסקה שנסגרת הערב או שגרירות שמחכה למסמך: מה צריך באמת, ואיך מסדרים את זה בבית.',
+  },
   {
     slug: 'home-visit',
     name: 'נוטריון עד הבית וגיל הזהב',
@@ -31,11 +38,16 @@ export const TOPICS: Topic[] = [
     name: 'מחירים, זכויות ובחירת נוטריון',
     blurb: 'כמה נוטריון באמת עולה, מה מותר לו לגבות, ואיך בוחרים נוטריון בלי הפתעות.',
   },
+  {
+    slug: 'business',
+    name: 'נוטריון לעסקים וחברות',
+    blurb: 'אימות חתימות של מורשי חתימה, אישור סמכות, העתקים ותרגומים לחברות, ומה מכינים מראש.',
+  },
 ];
 
 const UPDATED = '2026-12-08';
 
-export const ARTICLES: Article[] = [
+const BASE_ARTICLES: Article[] = [
   {
     topic: 'home-visit',
     slug: 'notary-home-visit-guide',
@@ -843,3 +855,5 @@ export const ARTICLES: Article[] = [
     ],
   },
 ];
+
+export const ARTICLES: Article[] = [...BASE_ARTICLES, ...SEO_ARTICLES, ...URGENT_ARTICLES];

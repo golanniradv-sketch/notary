@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import type { ReactNode } from 'react';
 import type { Block, ContentSection, FaqGroup } from '@/lib/content';
 import type { Crumb } from '@/lib/schema';
 import { linkify, type LinkBudget } from '@/lib/internalLinks';
@@ -40,6 +41,41 @@ export function AnswerCard({ text, label = 'התשובה בקצרה' }: { text: 
   );
 }
 
+const MD_LINK = /\[([^\]]+)\]\(([^)\s]+)\)/g;
+
+/** Strips [label](href) links down to their label, e.g. for structured data. */
+export const plainText = (text: string) => text.replace(MD_LINK, '$1');
+
+/**
+ * Text that may hold explicit [label](href) links. Internal hrefs become
+ * client-side links, external ones open in a new tab; the plain stretches in
+ * between still get the automatic contextual links.
+ */
+export function richText(text: string, links?: LinkBudget): ReactNode {
+  if (!text.includes('](')) return linkify(text, links);
+  const out: ReactNode[] = [];
+  let last = 0;
+  for (const m of text.matchAll(MD_LINK)) {
+    const [whole, label = '', href = ''] = m;
+    const at = m.index ?? 0;
+    if (at > last) out.push(<span key={`t${last}`}>{linkify(text.slice(last, at), links)}</span>);
+    if (href.startsWith('/')) {
+      links?.take(href);
+      out.push(<Link key={`l${at}`} href={href}>{label}</Link>);
+    } else {
+      out.push(
+        <a key={`l${at}`} href={href} target="_blank" rel="noopener noreferrer">
+          {label}
+          <span className="visually-hidden"> (נפתח בחלון חדש)</span>
+        </a>,
+      );
+    }
+    last = at + whole.length;
+  }
+  if (last < text.length) out.push(<span key={`t${last}`}>{linkify(text.slice(last), links)}</span>);
+  return out;
+}
+
 export function Blocks({ blocks, links }: { blocks: Block[]; links?: LinkBudget }) {
   return (
     <>
@@ -48,15 +84,50 @@ export function Blocks({ blocks, links }: { blocks: Block[]; links?: LinkBudget 
           return (
             <p key={i}>
               {block.lead && <strong>{block.lead} </strong>}
-              {linkify(block.text, links)}
+              {richText(block.text, links)}
             </p>
+          );
+        }
+        if (block.type === 'h3') {
+          return (
+            <h3 key={i} className={styles.subHeading}>
+              {block.text}
+            </h3>
+          );
+        }
+        if (block.type === 'table') {
+          return (
+            <div key={i} className={styles.tableWrap} tabIndex={0} role="region" aria-label={block.head.join(' / ')}>
+              <table className={styles.table}>
+                <thead>
+                  <tr>
+                    {block.head.map((h, j) => (
+                      <th key={j} scope="col" data-align={block.align?.[j]}>
+                        {richText(h)}
+                      </th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  {block.rows.map((row, r) => (
+                    <tr key={r}>
+                      {row.map((cell, j) => (
+                        <td key={j} data-align={block.align?.[j]}>
+                          {richText(cell)}
+                        </td>
+                      ))}
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
           );
         }
         const List = block.type === 'ol' ? 'ol' : 'ul';
         return (
           <List key={i} className={styles.bullets} data-ordered={block.type === 'ol' ? 'true' : undefined}>
             {block.items.map((item, j) => (
-              <li key={j}>{linkify(item, links)}</li>
+              <li key={j}>{richText(item, links)}</li>
             ))}
           </List>
         );
@@ -92,7 +163,7 @@ export function FaqList({
           <details key={item.q} className={styles.faqItem}>
             <summary className={styles.faqQuestion}>{item.q}</summary>
             <div className={styles.faqAnswer}>
-              <p>{linkify(item.a, links)}</p>
+              <p>{richText(item.a, links)}</p>
               {item.link && (
                 <p>
                   <Link href={item.link.href} className={styles.faqLink}>{item.link.label} ←</Link>

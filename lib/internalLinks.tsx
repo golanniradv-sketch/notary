@@ -12,6 +12,11 @@ import type { ReactNode } from 'react';
  * over "ייפוי כוח".
  */
 const TARGETS: { href: string; phrases: string[] }[] = [
+  { href: '/knowledge/urgent/minor-travel-consent-home/', phrases: ['אישור יציאה לקטין', 'יציאת קטין'] },
+  { href: '/knowledge/urgent/irrevocable-poa-tonight/', phrases: ['ייפוי כוח בלתי חוזר'] },
+  { href: '/knowledge/urgent/revoke-power-of-attorney/', phrases: ['ביטול ייפוי כוח'] },
+  { href: '/knowledge/urgent/single-status-affidavit-embassy/', phrases: ['תצהיר רווקות'] },
+  { href: '/knowledge/urgent/medical-poa-before-surgery/', phrases: ['ייפוי כוח רפואי'] },
   { href: '/services/lasting-power-of-attorney/', phrases: ['ייפוי כוח מתמשך', 'ייפוי הכוח המתמשך'] },
   { href: '/services/power-of-attorney/', phrases: ['ייפוי כוח נוטריוני', 'ייפוי כוח'] },
   { href: '/services/signature-authentication/', phrases: ['אישור חתימה', 'אימות חתימה'] },
